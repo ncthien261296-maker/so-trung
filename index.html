@@ -1,0 +1,3278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdf">
+  <meta name="color-scheme" content="light">
+  <title>Sổ Trung</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>:root {
+  --paper: #f3ecdf;
+  --sheet: #fffaf3;
+  --ink: #241c16;
+  --muted: #6d6258;
+  --line: #e3d5c4;
+  --red: #9d2c22;
+  --red-soft: #f6e6e1;
+  --green: #2c6e49;
+  --blue: #1e4d7b;
+  --brown: #8a4b12;
+  --shadow: 0 10px 30px rgba(70, 42, 18, 0.06);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 0% -10%, #f7f1e6 0%, transparent 55%),
+    #e7dccb;
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+a { color: var(--blue); }
+
+.han, .seal, .charbtn, [lang="zh-CN"] {
+  font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+}
+
+.shell { min-height: 100dvh; }
+
+.content {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 18px 16px 120px;
+}
+
+.mobilebrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  margin-bottom: 14px;
+}
+
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 250, 243, 0.96);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  backdrop-filter: blur(10px);
+}
+
+.sidebrand { display: none; }
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 12px 4px 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.tabs button[aria-current="page"] {
+  color: var(--red);
+  font-weight: 650;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  color: var(--red);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.lede { margin: 0 0 16px; color: var(--muted); }
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.sheet + .sheet, .stack > * + * { margin-top: 12px; }
+
+.bar {
+  height: 6px;
+  background: #efe4d4;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+.row, .rates, .mode, .char-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mode { margin: 12px 0; }
+
+.mode button, .ghost, .rates button, .primary {
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+
+.mode button, .ghost, .rates button {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.mode button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fffaf3;
+  border-color: var(--ink);
+}
+
+.primary {
+  border: 0;
+  background: var(--red);
+  color: #fffaf3;
+  font-weight: 650;
+}
+
+.primary:disabled {
+  background: #c8b8aa;
+  cursor: not-allowed;
+}
+
+.primary.wide { width: 100%; }
+
+.quiet { color: var(--muted); font-size: 0.92rem; }
+
+.rule, .callout {
+  border-left: 3px solid var(--red);
+  padding: 8px 0 8px 12px;
+  margin: 12px 0;
+}
+
+.callout { background: var(--red-soft); border-radius: 0 12px 12px 0; padding: 12px; }
+
+.seal {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--red);
+  color: var(--red);
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  font-size: 1.15rem;
+  flex: none;
+}
+
+.sessionbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(243, 236, 223, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 8px 0 12px;
+  margin-bottom: 8px;
+}
+
+.clockrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.8rem;
+  font-weight: 650;
+}
+
+#clock.late { color: var(--red); }
+
+.phrase, .tone, .flash, .pair, .daylink, .month {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.phrase .han, .flash .han, .cue-answer {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.pin { color: var(--blue); font-weight: 600; }
+
+.tone-list, .pairs, .phrase-list { display: grid; gap: 8px; }
+
+.tone {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.contour { width: 72px; height: 48px; grid-row: 1 / span 2; }
+
+.tone-label { font-size: 1.4rem; font-weight: 650; }
+
+.tone-hint, .tone-mark { grid-column: 2; color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+
+.tone-1 { background: #f8efe8; }
+.tone-2 { background: #eef5f0; }
+.tone-3 { background: #eef3f8; }
+.tone-4 { background: #f8f1e8; }
+
+.tonegrid, .plain {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sheet);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.tonegrid th, .tonegrid td, .plain th, .plain td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  text-align: center;
+}
+
+.tonegrid th { font-weight: 600; }
+
+.tonegrid .contour { width: 56px; height: 36px; }
+
+.pair {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 1.45rem;
+  font-weight: 650;
+}
+
+.vs { color: var(--muted); font-weight: 500; }
+
+.lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.check input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; }
+
+.charbtn {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  font-size: 1.8rem;
+}
+
+.charbtn[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.writer {
+  margin-top: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.flash {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.rates button[data-rate="know"] {
+  background: var(--ink);
+  color: #fffaf3;
+  border-color: var(--ink);
+}
+
+.cue { font-size: 1.55rem; }
+
+audio { width: 100%; margin-top: 8px; }
+
+.daylink, .month { display: block; text-decoration: none; color: inherit; }
+
+.daylink small, .month small { display: block; color: var(--muted); }
+
+.daylink.done { box-shadow: inset 3px 0 0 var(--green); }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px;
+  resize: vertical;
+}
+
+.gate-ans[hidden] { display: none; }
+
+.score {
+  width: 4.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff;
+}
+
+details { margin-top: 14px; }
+
+summary { cursor: pointer; font-weight: 600; }
+
+.footer-actions { margin-top: 22px; }
+
+.danger {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+@media (min-width: 900px) {
+  .shell { display: grid; grid-template-columns: 240px 1fr; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 22px 14px;
+    background: transparent;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .sidebrand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 0 8px;
+  }
+
+  .sidebrand em {
+    display: block;
+    font-style: normal;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .tabs button {
+    text-align: left;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .tabs button[aria-current="page"] { background: var(--red-soft); }
+
+  .mobilebrand { display: none; }
+
+  .content { padding: 36px 28px 64px; }
+
+  .pairs { grid-template-columns: 1fr 1fr; }
+}
+
+.score-big {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.write {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+
+.grade { margin-top: 8px; }
+
+.compare { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <script>/* Nội dung bám 00-Giao-trinh.md, 01-Tuan-1-den-4.md, 02-Ke-hoach-12-thang.md. */
+const MONTHS = [
+  {
+    id: 1,
+    title: "Miệng",
+    dest: "4 thanh chắc, biến thanh 一 / 不 / thanh 3, khoảng 40 chữ nhận mặt, bài tự giới thiệu 8 câu.",
+    work: "Làm từng ngày trong Sổ, từ ngày 0 đến cửa ải ngày 27.",
+    gate: "Bài ngày 27: đọc thanh, nói 1 phút, viết 7/10 chữ, dịch miệng 6/8 câu."
+  },
+  {
+    id: 2,
+    title: "Câu ngắn về tôi",
+    dest: "Hết khoảng nửa HSK Standard Course 1. Hỏi và trả lời về tên, nghề, quốc tịch, gia đình.",
+    work: "10 thẻ mới/ngày, lấy từ bài sách. Nói 2 lần/tuần, mỗi lần 3 phút, chỉ dùng câu đã học.",
+    gate: "Đọc to một hội thoại không nhìn pinyin. Trả lời 8 câu: tên, tuổi, nước, nghề, gia đình, đang ở đâu, hôm nay thứ mấy, muốn học gì. Viết 20 chữ, đạt 16/20."
+  },
+  {
+    id: 3,
+    title: "Việc trong ngày",
+    dest: "Xong HSK Standard Course 1. Gọi món, hỏi giá, nói giờ, nói thích hoặc không thích.",
+    work: "Mỗi bài đọc hai lần: lần 1 có pinyin, lần 2 che pinyin. Viết hội thoại 10 câu về một bữa ăn, rồi nói thuộc.",
+    gate: "Người nhà hỏi bằng tiếng Việt, bạn đáp tiếng Trung không tra từ điển: muốn ăn gì, bao nhiêu tiền, mấy giờ, có thích cà phê không, mai đi đâu. Đúng ý 5/5."
+  },
+  {
+    id: 4,
+    title: "Đi lại",
+    dest: "HSK Standard Course 2, khoảng bài 1–4. Hỏi đường, phương tiện, điểm hẹn.",
+    work: "Hai buổi nói trong tháng, chủ đề duy nhất: hỏi đường và hẹn gặp. Thuộc: 请问，车站在哪儿？我坐地铁。我们几点见面？",
+    gate: "Nhìn bản đồ một quận bạn biết, nói 6 câu: đi từ nhà đến một chỗ thật, bằng gì, mất bao lâu."
+  },
+  {
+    id: 5,
+    title: "Đã xảy ra",
+    dest: "Kể việc đã làm hôm qua. Phân biệt 不 và 没 trong câu thật.",
+    work: "Nhật ký 5 câu vào thứ Hai và thứ Năm, về ngày hôm trước. Mỗi chữ mới nói tên bộ thủ trước khi tra nghĩa.",
+    gate: "Viết 8 câu về hôm qua không mở sách, rồi đọc thành tiếng. Mỗi chỗ dùng 了 phải chỉ được một việc đã xong."
+  },
+  {
+    id: 6,
+    title: "Giữa chặng",
+    dest: "Xong HSK Standard Course 2, khoảng 300 từ. Nói 2 phút về một ngày của mình.",
+    work: "Một chương truyện phân cấp mỗi tuần, tra tối đa 8 từ. Làm một đề nghe–đọc HSK 2 như nhiệt kế.",
+    gate: "Bài nói 2 phút: hôm qua làm gì, hôm nay đang làm gì, tuần sau muốn làm gì, vì sao học tiếng Trung. Người nghe lạ hiểu trên một nửa số câu, và đề HSK 2 khoảng 70%, thì sang quyển 3."
+  },
+  {
+    id: 7,
+    title: "Đoạn văn ngắn",
+    dest: "Câu dài hơn 8 tiếng mà vẫn giữ thanh. Dùng 过 và bổ ngữ 完, 懂, 到.",
+    work: "Đọc truyện 4 lần/tuần, mỗi lần 10 phút. Ghi 5 câu hay và nhại lại. 12–15 thẻ mới/ngày.",
+    gate: "Đọc một đoạn 80–100 chữ đã học, che hết pinyin, sai không quá 8 tiếng. Thuật lại bằng 5 câu của bạn."
+  },
+  {
+    id: 8,
+    title: "Kể một chuyện",
+    dest: "Kể một chuyến đi, một lần ốm, hoặc một việc ở trường, khoảng 90 giây.",
+    work: "Hai buổi nói. Gửi trước dàn ý 6 gạch đầu dòng bằng tiếng Trung.",
+    gate: "Một chuyện có mở, giữa, kết. Dùng ít nhất một 了, một bổ ngữ kết quả, một từ thời gian."
+  },
+  {
+    id: 9,
+    title: "Đọc mà không dịch hết",
+    dest: "Đọc 150 chữ đã học và hiểu ý chính dù chưa tra hết. Phân biệt 的 / 地 / 得.",
+    work: "Một đoạn 80 chữ mỗi tuần: thời tiết, công việc, hoặc một người bạn.",
+    gate: "Gạch hết 的 / 地 / 得 trong một đoạn và nói vì sao mỗi chữ đứng đó. Đúng 8/10 chỗ."
+  },
+  {
+    id: 10,
+    title: "Vững HSK 3",
+    dest: "Xong HSK Standard Course 3. Vốn khoảng 600 từ.",
+    work: "Tuần 1 nghe, tuần 2 đọc, tuần 3 viết và nói theo đề, tuần 4 làm cả đề. Hai tuần làm đề chỉ 8 thẻ mới/ngày.",
+    gate: "Đề HSK 3 khoảng 70%, và nói 2 phút không giấy về một ngày làm việc hoặc học."
+  },
+  {
+    id: 11,
+    title: "Ý kiến",
+    dest: "Bước vào HSK Standard Course 4, 4–6 bài đầu. Nói được mình thích phương án nào và vì sao.",
+    work: "Một bài ngắn ngoài giáo trình mỗi tuần, chọn đúng 8 từ đưa vào thẻ. Nghe 5 phút hội thoại chậm, ba vòng.",
+    gate: "Nói 90 giây so sánh hai việc thật. Có 比 hoặc 因为, và một chỗ 虽然…但是…."
+  },
+  {
+    id: 12,
+    title: "Chốt năm",
+    dest: "Giữ vững HSK 3, làm quen phần dễ của đề HSK 4, chọn đường năm sau.",
+    work: "Hai tuần đầu đọc lại cửa ải tháng 1 và so ghi âm. Tuần 3 làm một đề HSK 3 và phần nghe HSK 4. Tuần 4 viết 150 chữ về việc học.",
+    gate: "Chọn một hướng: thi HSK 3, học tiếp HSK 4, hoặc chuyển sang nói nhiều."
+  }
+];
+
+const RECOVERY = [
+  ["Vắng 1 ngày", "Hôm sau học đúng bài kế, không học bù hai bài."],
+  ["Vắng 2–4 ngày", "Một buổi chỉ ôn thẻ và đọc lại bài nói gần nhất. Hôm sau mới học bài mới."],
+  ["Vắng 1–3 tuần", "Làm lại cửa ải tháng gần nhất. Qua thì học tiếp. Trượt thì lùi một tháng."],
+  ["Nghỉ hơn 1 tháng", "Tuần đầu chỉ phát âm và 50 từ cũ. Giữ nguyên giáo trình."]
+];
+
+const SUNDAY = [
+  "Nghe lại 2 bản ghi âm trong tuần. Viết ra 5 lỗi lặp: sai thanh, sai từ, thiếu lượng từ.",
+  "Đọc to một hội thoại đã học.",
+  "Nếu thẻ đến hạn thường xuyên quá nhiều, tuần sau dừng bài mới một ngày để trả nợ thẻ.",
+  "Ghi một dòng: tuần này tôi nói được việc gì."
+];
+
+const DAYS = [
+  {
+    id: 0,
+    week: 0,
+    kind: "setup",
+    title: "Dựng chỗ học",
+    focus: "Nói được 4 thanh của ma và nghe ra mình đang ở thanh nào.",
+    doneWhen: "Bạn nói được 4 thanh của ma và nghe ra mình đang ở thanh nào.",
+    blocks: [
+      { type: "note", text: "Tháng đầu, thẻ và bài học nằm trong Sổ này. Pleco chỉ cần khi muốn tra từ hoặc xem nét viết kỹ hơn. Chưa tải bộ thẻ HSK." },
+      {
+        type: "tones",
+        title: "Bốn thanh của ma",
+        lead: "Nghe máy đọc, rồi nói theo hình thanh. Chữ bên dưới chỉ để máy có tiếng, chưa cần nhớ mặt chữ.",
+        items: [
+          { label: "mā", tone: 1, hint: "Cao, bằng, giữ nguyên. Cao hơn thanh ngang tiếng Việt.", say: "妈", mark: "妈" },
+          { label: "má", tone: 2, hint: "Từ giữa kéo lên cao. Gần thanh sắc, nhưng bắt đầu thấp hơn.", say: "麻", mark: "麻" },
+          { label: "mǎ", tone: 3, hint: "Hạ xuống rồi mới lên. Trong câu thường chỉ giữ ở mức thấp.", say: "马", mark: "马" },
+          { label: "mà", tone: 4, hint: "Từ cao rơi mạnh, ngắn, dứt. Mạnh hơn thanh huyền.", say: "骂", mark: "骂" }
+        ]
+      },
+      { type: "rule", text: "Cặp dễ lẫn của người Việt: thanh 1 chưa đủ cao, thanh 4 rơi chưa dứt, thanh 3 lên quá sớm." }
+    ],
+    speak: [
+      { cue: "Nói đủ mā má mǎ mà, chậm, đúng thứ tự.", answer: "mā · má · mǎ · mà", say: "妈。麻。马。骂。" },
+      { cue: "Nói lại lần hai, chậm hơn lần đầu.", answer: "mā · má · mǎ · mà", say: "妈。麻。马。骂。" }
+    ]
+  },
+  {
+    id: 1,
+    week: 1,
+    kind: "lesson",
+    title: "Bốn thanh trên các nguyên âm",
+    focus: "Đọc bảng a, i, u, ü theo cột rồi theo hàng.",
+    doneWhen: "Bạn đọc được cả bảng và khoanh được tiếng nào đang bị kéo về thanh tiếng Việt.",
+    blocks: [
+      { type: "note", text: "Đọc từng cột từ trên xuống, rồi đọc từng hàng. ü: nói “i” rồi chu môi, không đổi lưỡi." },
+      {
+        type: "grid",
+        headers: ["a", "i", "u", "ü"],
+        rows: [
+          { tone: 1, cells: ["ā", "ī", "ū", "ǖ"] },
+          { tone: 2, cells: ["á", "í", "ú", "ǘ"] },
+          { tone: 3, cells: ["ǎ", "ǐ", "ǔ", "ǚ"] },
+          { tone: 4, cells: ["à", "ì", "ù", "ǜ"] }
+        ]
+      },
+      { type: "rule", text: "Tiếng nào nghe giống thanh tiếng Việt nhất thường là tiếng cần sửa. Thanh Trung phải khác cảm giác quen." }
+    ],
+    speak: [
+      { cue: "Đọc cột a, đủ 4 thanh.", answer: "ā á ǎ à" },
+      { cue: "Đọc cột ü, đủ 4 thanh. Môi tròn, lưỡi của i.", answer: "ǖ ǘ ǚ ǜ" },
+      { cue: "Đọc hàng thanh 4.", answer: "à ì ù ǜ" }
+    ]
+  },
+  {
+    id: 2,
+    week: 1,
+    kind: "lesson",
+    title: "b p m f, d t n l",
+    focus: "Đọc thành cặp. Tiếng sau của mỗi cặp phải có luồng hơi.",
+    doneWhen: "Bạn đọc được các cặp bật hơi và ba câu trong ngày.",
+    blocks: [
+      {
+        type: "pairs",
+        lead: "Đọc thành cặp. Tay để trước miệng: tiếng sau phải có gió.",
+        items: [["bā", "pā"], ["bù", "pù"], ["dā", "tā"], ["dì", "tì"]]
+      },
+      { type: "lines", items: [
+        { text: "mā", hint: "đọc một mình" },
+        { text: "fā", hint: "đọc một mình" },
+        { text: "nǐ", hint: "đọc một mình" },
+        { text: "lǐ", hint: "đọc một mình" },
+        { text: "máo", hint: "đọc một mình" },
+        { text: "lù", hint: "đọc một mình" }
+      ]},
+      { type: "phrases", items: [
+        { hanzi: "你好。", pinyin: "ní hǎo", vi: "xin chào", note: "Viết nǐ hǎo. Thanh 3 + thanh 3 nói thành ní hǎo." },
+        { hanzi: "妈妈。", pinyin: "māma", vi: "mẹ", note: "Tiếng sau nhẹ, ngắn." },
+        { hanzi: "爸爸。", pinyin: "bàba", vi: "bố", note: "Tiếng sau nhẹ." }
+      ]},
+      { type: "rule", text: "b d g không bật hơi. p t k bật hơi mạnh. Tiếng Trung phân biệt bằng hơi, không phải bằng rung thanh như cảm giác b/p của tiếng Việt." }
+    ],
+    cards: [
+      { id: "ni", hanzi: "你", pinyin: "nǐ", vi: "bạn" },
+      { id: "hao", hanzi: "好", pinyin: "hǎo", vi: "tốt" },
+      { id: "mama", hanzi: "妈妈", pinyin: "māma", vi: "mẹ" },
+      { id: "baba", hanzi: "爸爸", pinyin: "bàba", vi: "bố" }
+    ],
+    speak: [
+      { cue: "Chào một người.", answer: "你好。", pinyin: "ní hǎo", say: "你好" },
+      { cue: "Gọi mẹ.", answer: "妈妈。", pinyin: "māma", say: "妈妈" },
+      { cue: "Gọi bố.", answer: "爸爸。", pinyin: "bàba", say: "爸爸" }
+    ]
+  },
+  {
+    id: 3,
+    week: 1,
+    kind: "lesson",
+    title: "g k h, và nhóm j q x",
+    focus: "Đối lập bật hơi g/k, rồi đọc j q x đủ 4 thanh.",
+    doneWhen: "Bạn đọc được j q x và nói được 谢谢, 我.",
+    blocks: [
+      { type: "pairs", lead: "Cặp hơi.", items: [["gē", "kē"], ["gǔ", "kǔ"]] },
+      { type: "lines", items: [
+        { text: "hǎo" },
+        { text: "jī jí jǐ jì" },
+        { text: "qī qí qǐ qì" },
+        { text: "xī xí xǐ xì" }
+      ]},
+      { type: "rule", text: "j q x không đứng với a, o, hay u trơn. Gặp ju, qu, xu thì chữ u đó đọc là ü. Nü và lü vẫn viết hai chấm." },
+      { type: "phrases", items: [
+        { hanzi: "谢谢。", pinyin: "xièxie", vi: "cảm ơn", note: "Tiếng sau nhẹ." },
+        { hanzi: "我。", pinyin: "wǒ", vi: "tôi" }
+      ]}
+    ],
+    cards: [
+      { id: "xiexie", hanzi: "谢谢", pinyin: "xièxie", vi: "cảm ơn" },
+      { id: "wo", hanzi: "我", pinyin: "wǒ", vi: "tôi" }
+    ],
+    speak: [
+      { cue: "Cảm ơn.", answer: "谢谢。", pinyin: "xièxie", say: "谢谢" },
+      { cue: "Chỉ vào mình và nói.", answer: "我。", pinyin: "wǒ", say: "我" },
+      { cue: "Đọc một hàng j, đủ 4 thanh.", answer: "jī jí jǐ jì" }
+    ]
+  },
+  {
+    id: 4,
+    week: 1,
+    kind: "lesson",
+    title: "z c s và zh ch sh r",
+    focus: "Nghe sự khác nhau giữa đầu lưỡi răng và lưỡi cong trước khi tăng tốc.",
+    doneWhen: "Bạn đọc được bảng đối lập và ba câu 是, 不是, 人.",
+    blocks: [
+      {
+        type: "table",
+        headers: ["", "Không bật hơi", "Bật hơi", "Xuýt"],
+        rows: [
+          ["Răng", "zā", "cā", "sā"],
+          ["Lưỡi cong", "zhā", "chā", "shā"]
+        ]
+      },
+      { type: "lines", items: [
+        { text: "rì" }, { text: "rè" }, { text: "rén" }, { text: "shì" },
+        { text: "chì" }, { text: "sī" }, { text: "zì" }, { text: "cì" }
+      ]},
+      { type: "phrases", items: [
+        { hanzi: "是。", pinyin: "shì", vi: "là" },
+        { hanzi: "不是。", pinyin: "bú shì", vi: "không phải", note: "不 trước thanh 4 đổi thành thanh 2." },
+        { hanzi: "人。", pinyin: "rén", vi: "người" }
+      ]}
+    ],
+    cards: [
+      { id: "shi", hanzi: "是", pinyin: "shì", vi: "là" },
+      { id: "bu", hanzi: "不", pinyin: "bù", vi: "không", note: "Trước thanh 4 đọc bú." },
+      { id: "ren", hanzi: "人", pinyin: "rén", vi: "người" }
+    ],
+    speak: [
+      { cue: "Nói “là”.", answer: "是。", pinyin: "shì", say: "是" },
+      { cue: "Nói “không phải”.", answer: "不是。", pinyin: "bú shì", say: "不是" },
+      { cue: "Nói “người”.", answer: "人。", pinyin: "rén", say: "人" },
+      { cue: "Đọc cặp zā và zhā, rồi sā và shā.", answer: "zā / zhā · sā / shā" }
+    ]
+  },
+  {
+    id: 5,
+    week: 1,
+    kind: "lesson",
+    title: "Vần đôi và vần mũi",
+    focus: "Tách được -n và -ng. Đây là cặp người Việt hay dính.",
+    doneWhen: "Bạn nói đối lập được 4 cặp -n/-ng và hai câu ghép.",
+    blocks: [
+      { type: "lines", lead: "Vần đôi.", items: [
+        { text: "āi" }, { text: "měi" }, { text: "hǎo" }, { text: "zǒu" }
+      ]},
+      { type: "lines", lead: "Vần mũi.", items: [
+        { text: "ān" }, { text: "rén" }, { text: "máng" }, { text: "péng" }, { text: "zhōng" }
+      ]},
+      { type: "pairs", lead: "Nói đối lập mỗi cặp 5 lần. -n tắt trong mũi, -ng vang hơn ở họng.", items: [
+        ["chén", "chéng"], ["lán", "láng"], ["shēn", "shēng"], ["bīn", "bīng"]
+      ]},
+      { type: "note", text: "bīn trong cặp cuối chỉ để tập miệng, chưa phải một từ cần nhớ." },
+      { type: "phrases", items: [
+        { hanzi: "你好，我是…", pinyin: "Ní hǎo, wǒ shì…", vi: "xin chào, tôi là…", note: "Nói tên thật của bạn vào chỗ trống." },
+        { hanzi: "谢谢。", pinyin: "xièxie", vi: "cảm ơn" }
+      ]}
+    ],
+    speak: [
+      { cue: "Nói chén rồi chéng.", answer: "chén / chéng" },
+      { cue: "Nói lán rồi láng.", answer: "lán / láng" },
+      { cue: "Chào và nói bạn là ai. Điền tên thật.", answer: "你好，我是…", pinyin: "Ní hǎo, wǒ shì…", say: "你好，我是" }
+    ]
+  },
+  {
+    id: 6,
+    week: 1,
+    kind: "lesson",
+    title: "Cặp thanh và biến thanh",
+    focus: "Hai thanh đứng cạnh nhau, cộng với 一 và 不.",
+    doneWhen: "Bạn thuộc 5 cụm cuối ngày không nhìn vở.",
+    blocks: [
+      { type: "lines", lead: "Mỗi cặp đọc 5 lần.", items: [
+        { text: "māma", hint: "thanh 1 + thanh nhẹ" },
+        { text: "gēge", hint: "thanh 1 + thanh nhẹ" },
+        { text: "chī fàn", hint: "thanh 1 + thanh 4. Nghĩa học sau." },
+        { text: "zài jiàn", hint: "thanh 4 + thanh 4" }
+      ]},
+      { type: "rule", text: "Thanh 3 + thanh 3: tiếng trước nói thành thanh 2. 你好 viết nǐ hǎo, nói ní hǎo. 很好 viết hěn hǎo, nói hén hǎo." },
+      { type: "rule", text: "一 đọc yí trước thanh 4 (一个 yí gè), đọc yì trước thanh 1, 2, 3 (一天 yì tiān). 不 đọc bú trước thanh 4 (不是 bú shì, 不要 bú yào), còn lại giữ bù (不听 bù tīng)." },
+      { type: "phrases", items: [
+        { hanzi: "你好。", pinyin: "ní hǎo", vi: "xin chào" },
+        { hanzi: "谢谢。", pinyin: "xièxie", vi: "cảm ơn" },
+        { hanzi: "不客气。", pinyin: "bú kèqi", vi: "không có gì" },
+        { hanzi: "再见。", pinyin: "zàijiàn", vi: "tạm biệt" },
+        { hanzi: "我是…", pinyin: "wǒ shì…", vi: "tôi là…" }
+      ]}
+    ],
+    cards: [
+      { id: "bukeqi", hanzi: "不客气", pinyin: "bú kèqi", vi: "không có gì" },
+      { id: "zaijian", hanzi: "再见", pinyin: "zàijiàn", vi: "tạm biệt" },
+      { id: "woshi", hanzi: "我是…", pinyin: "wǒ shì…", vi: "tôi là…" }
+    ],
+    speak: [
+      { cue: "Chào.", answer: "你好。", pinyin: "ní hǎo", say: "你好" },
+      { cue: "Cảm ơn.", answer: "谢谢。", pinyin: "xièxie", say: "谢谢" },
+      { cue: "Đáp lại lời cảm ơn.", answer: "不客气。", pinyin: "bú kèqi", say: "不客气" },
+      { cue: "Tạm biệt.", answer: "再见。", pinyin: "zàijiàn", say: "再见" },
+      { cue: "Nói “tôi là” rồi tên bạn.", answer: "我是…", pinyin: "wǒ shì…", say: "我是" }
+    ]
+  },
+  {
+    id: 7,
+    week: 1,
+    kind: "review",
+    title: "Ôn tuần 1",
+    focus: "Không bài mới. Sửa 5 tiếng sai nhất.",
+    doneWhen: "Ba mục tự kiểm đều xong. Mục nào chưa xong thì ngày 8 làm lại mục đó trước.",
+    blocks: [
+      { type: "note", text: "Nghe lại các bản ghi trong tuần. Chọn 5 tiếng sai nhất, luyện khoảng 2 phút mỗi tiếng." },
+      { type: "check", items: [
+        "Nói 4 thanh của ma, shi, xi khi người nhà chỉ ngẫu nhiên một thanh.",
+        "Đọc được b/p, d/t, z/zh, c/ch, s/sh thành cặp.",
+        "Nói 5 cụm của ngày 6 không nhìn chữ."
+      ]}
+    ],
+    speak: [
+      { cue: "Nói 5 cụm ngày 6, không nhìn.", answer: "你好。谢谢。不客气。再见。我是…", say: "你好。谢谢。不客气。再见。我是。" }
+    ]
+  },
+  {
+    id: 8,
+    week: 2,
+    kind: "lesson",
+    title: "Chào và lịch sự",
+    focus: "Tám cụm chào. Mỗi cụm: đọc pinyin, nhìn chữ đoán, nói không nhìn.",
+    doneWhen: "Bạn nói được 8 cụm và đã viết tay 你 好 谢 再 见, mỗi chữ 3 lần.",
+    chars: ["你", "好", "谢", "再", "见"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "你好", pinyin: "ní hǎo", vi: "xin chào" },
+        { hanzi: "早上好", pinyin: "zǎoshang hǎo", vi: "chào buổi sáng" },
+        { hanzi: "晚上好", pinyin: "wǎnshang hǎo", vi: "chào buổi tối" },
+        { hanzi: "晚安", pinyin: "wǎn'ān", vi: "chúc ngủ ngon" },
+        { hanzi: "谢谢", pinyin: "xièxie", vi: "cảm ơn" },
+        { hanzi: "不客气", pinyin: "bú kèqi", vi: "không có gì" },
+        { hanzi: "对不起", pinyin: "duìbuqǐ", vi: "xin lỗi" },
+        { hanzi: "没关系", pinyin: "méi guānxi", vi: "không sao" }
+      ]},
+      { type: "chars", chars: ["你", "好", "谢", "再", "见"], text: "Bấm một chữ để xem nét, rồi viết tay mỗi chữ 3 lần vào vở." }
+    ],
+    cards: [
+      { id: "zaoshang", hanzi: "早上好", pinyin: "zǎoshang hǎo", vi: "chào buổi sáng" },
+      { id: "wanshang", hanzi: "晚上好", pinyin: "wǎnshang hǎo", vi: "chào buổi tối" },
+      { id: "wanan", hanzi: "晚安", pinyin: "wǎn'ān", vi: "chúc ngủ ngon" },
+      { id: "duibuqi", hanzi: "对不起", pinyin: "duìbuqǐ", vi: "xin lỗi" },
+      { id: "meiguanxi", hanzi: "没关系", pinyin: "méi guānxi", vi: "không sao" }
+    ],
+    speak: [
+      { cue: "Chào buổi sáng.", answer: "早上好。", pinyin: "zǎoshang hǎo", say: "早上好" },
+      { cue: "Xin lỗi.", answer: "对不起。", pinyin: "duìbuqǐ", say: "对不起" },
+      { cue: "Người kia nói không sao.", answer: "没关系。", pinyin: "méi guānxi", say: "没关系" },
+      { cue: "Chúc ngủ ngon.", answer: "晚安。", pinyin: "wǎn'ān", say: "晚安" }
+    ]
+  },
+  {
+    id: 9,
+    week: 2,
+    kind: "lesson",
+    title: "Tôi là ai",
+    focus: "Một đoạn giới thiệu ngắn, nói như đang gặp người thật.",
+    doneWhen: "Bạn ghi âm cả bảng một lần liền, có tên thật của mình.",
+    chars: ["我", "是", "人", "中", "国"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我叫…", pinyin: "wǒ jiào…", vi: "tôi tên là…", note: "Điền tên thật." },
+        { hanzi: "我是学生。", pinyin: "wǒ shì xuéshēng", vi: "tôi là học sinh / sinh viên" },
+        { hanzi: "我是越南人。", pinyin: "wǒ shì Yuènán rén", vi: "tôi là người Việt Nam" },
+        { hanzi: "我不会说中文。", pinyin: "wǒ bú huì shuō Zhōngwén", vi: "tôi không biết nói tiếng Trung", note: "会 là thanh 4, nên 不 đọc bú." },
+        { hanzi: "认识你很高兴。", pinyin: "rènshi nǐ hěn gāoxìng", vi: "rất vui được gặp bạn" },
+        { hanzi: "你呢？", pinyin: "nǐ ne", vi: "còn bạn?" },
+        { hanzi: "请问…", pinyin: "qǐngwèn", vi: "xin hỏi…" }
+      ]},
+      { type: "chars", chars: ["我", "是", "人", "中", "国"] }
+    ],
+    cards: [
+      { id: "jiao", hanzi: "我叫…", pinyin: "wǒ jiào…", vi: "tôi tên là…" },
+      { id: "xuesheng", hanzi: "学生", pinyin: "xuéshēng", vi: "học sinh, sinh viên", note: "Hán Việt: học sinh." },
+      { id: "yuenanren", hanzi: "越南人", pinyin: "Yuènán rén", vi: "người Việt Nam" },
+      { id: "buhui", hanzi: "我不会说中文", pinyin: "wǒ bú huì shuō Zhōngwén", vi: "tôi không biết nói tiếng Trung" },
+      { id: "renshi", hanzi: "认识你很高兴", pinyin: "rènshi nǐ hěn gāoxìng", vi: "rất vui được gặp bạn" },
+      { id: "nine", hanzi: "你呢", pinyin: "nǐ ne", vi: "còn bạn?" },
+      { id: "qingwen", hanzi: "请问", pinyin: "qǐngwèn", vi: "xin hỏi" }
+    ],
+    speak: [
+      { cue: "Nói tên bạn.", answer: "我叫…", pinyin: "wǒ jiào…", say: "我叫" },
+      { cue: "Nói bạn là người Việt Nam.", answer: "我是越南人。", pinyin: "wǒ shì Yuènán rén", say: "我是越南人" },
+      { cue: "Nói bạn chưa nói được tiếng Trung.", answer: "我不会说中文。", pinyin: "wǒ bú huì shuō Zhōngwén", say: "我不会说中文" },
+      { cue: "Nói rất vui được gặp.", answer: "认识你很高兴。", pinyin: "rènshi nǐ hěn gāoxìng", say: "认识你很高兴" }
+    ]
+  },
+  {
+    id: 10,
+    week: 2,
+    kind: "lesson",
+    title: "Số 0–10 và điện thoại",
+    focus: "Đọc số điện thoại của bạn, từng chữ số, đủ thanh.",
+    doneWhen: "Bạn đọc được số của mình và các mốc 17, 20, 21, 100.",
+    chars: ["一", "二", "三", "十", "八"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "零", pinyin: "líng", vi: "0" },
+        { hanzi: "一", pinyin: "yī", vi: "1", note: "Trong số điện thoại, 一 thường đọc yāo để khỏi lẫn với 七." },
+        { hanzi: "二", pinyin: "èr", vi: "2" },
+        { hanzi: "三", pinyin: "sān", vi: "3" },
+        { hanzi: "四", pinyin: "sì", vi: "4" },
+        { hanzi: "五", pinyin: "wǔ", vi: "5" },
+        { hanzi: "六", pinyin: "liù", vi: "6" },
+        { hanzi: "七", pinyin: "qī", vi: "7" },
+        { hanzi: "八", pinyin: "bā", vi: "8" },
+        { hanzi: "九", pinyin: "jiǔ", vi: "9" },
+        { hanzi: "十", pinyin: "shí", vi: "10" }
+      ]},
+      { type: "lines", lead: "Đọc các mốc này.", items: [
+        { text: "shí qī", hint: "17" },
+        { text: "èr shí", hint: "20" },
+        { text: "èr shí yī", hint: "21" },
+        { text: "yì bǎi", hint: "100. Làm quen, chưa cần tính." }
+      ]},
+      { type: "chars", chars: ["一", "二", "三", "十", "八"] },
+      { type: "note", text: "Lấy số điện thoại thật của bạn và đọc từng số. Đây là bài nói của ngày, không cần thẻ riêng cho từng số." }
+    ],
+    cards: [
+      { id: "ling", hanzi: "零", pinyin: "líng", vi: "số 0" },
+      { id: "shi-10", hanzi: "十", pinyin: "shí", vi: "mười" },
+      { id: "bai", hanzi: "一百", pinyin: "yì bǎi", vi: "một trăm", note: "一 trước thanh 3 đọc yì." }
+    ],
+    speak: [
+      { cue: "Đếm từ 0 đến 10.", answer: "零 一 二 三 四 五 六 七 八 九 十", pinyin: "líng yī èr sān sì wǔ liù qī bā jiǔ shí", say: "零一二三四五六七八九十" },
+      { cue: "Đọc 17, 20, 21.", answer: "十七、二十、二十一", pinyin: "shí qī, èr shí, èr shí yī", say: "十七。二十。二十一。" },
+      { cue: "Đọc số điện thoại của bạn, từng chữ số.", answer: "Đọc số thật. 一 trong dãy số có thể đọc yāo.", pinyin: "yāo khi cần tránh lẫn với qī" }
+    ]
+  },
+  {
+    id: 11,
+    week: 2,
+    kind: "lesson",
+    title: "Khi không hiểu",
+    focus: "Bộ câu quan trọng nhất tháng đầu. Thuộc đến mức gọi dậy vẫn nói được.",
+    doneWhen: "Người nhà nói một câu tiếng Việt bất kỳ, bạn đáp được bằng một câu trong bảng mà không mở chữ.",
+    chars: ["听", "说", "请", "这", "什"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我听不懂。", pinyin: "wǒ tīng bu dǒng", vi: "tôi nghe không hiểu" },
+        { hanzi: "请再说一遍。", pinyin: "qǐng zài shuō yí biàn", vi: "xin nói lại một lần", note: "一 trước thanh 4 đọc yí." },
+        { hanzi: "请说慢一点。", pinyin: "qǐng shuō màn yìdiǎn", vi: "xin nói chậm hơn", note: "一 trước thanh 3 đọc yì." },
+        { hanzi: "这是什么？", pinyin: "zhè shì shénme", vi: "đây là cái gì" },
+        { hanzi: "中文怎么说？", pinyin: "Zhōngwén zěnme shuō", vi: "tiếng Trung nói thế nào" }
+      ]},
+      { type: "chars", chars: ["听", "说", "请", "这", "什"] },
+      { type: "note", text: "Đóng chữ. Ai đó nói một câu tiếng Việt. Bạn chỉ được đáp bằng một câu trong bảng, ví dụ luôn đáp 请说慢一点. Mục đích là miệng nhớ câu." }
+    ],
+    cards: [
+      { id: "tingbudong", hanzi: "我听不懂", pinyin: "wǒ tīng bu dǒng", vi: "tôi nghe không hiểu" },
+      { id: "zaishuoyibian", hanzi: "请再说一遍", pinyin: "qǐng zài shuō yí biàn", vi: "xin nói lại một lần" },
+      { id: "shuo-man", hanzi: "请说慢一点", pinyin: "qǐng shuō màn yìdiǎn", vi: "xin nói chậm hơn" },
+      { id: "zheshenme", hanzi: "这是什么", pinyin: "zhè shì shénme", vi: "đây là cái gì" },
+      { id: "zenmeshuo", hanzi: "中文怎么说", pinyin: "Zhōngwén zěnme shuō", vi: "tiếng Trung nói thế nào" }
+    ],
+    speak: [
+      { cue: "Bạn nghe không hiểu.", answer: "我听不懂。", pinyin: "wǒ tīng bu dǒng", say: "我听不懂" },
+      { cue: "Nhờ nói lại.", answer: "请再说一遍。", pinyin: "qǐng zài shuō yí biàn", say: "请再说一遍" },
+      { cue: "Nhờ nói chậm.", answer: "请说慢一点。", pinyin: "qǐng shuō màn yìdiǎn", say: "请说慢一点" },
+      { cue: "Hỏi đây là cái gì.", answer: "这是什么？", pinyin: "zhè shì shénme", say: "这是什么" },
+      { cue: "Hỏi tiếng Trung nói thế nào.", answer: "中文怎么说？", pinyin: "Zhōngwén zěnme shuō", say: "中文怎么说" }
+    ]
+  },
+  {
+    id: 12,
+    week: 2,
+    kind: "lesson",
+    title: "Ăn và mua",
+    focus: "Hỏi giá, nhận hoặc từ chối, gọi tên cơm và nước.",
+    doneWhen: "Bạn đặt được 4 câu về bữa ăn hôm nay, dù câu còn ngắn.",
+    chars: ["吃", "水", "要", "个", "不"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "这个多少钱？", pinyin: "zhège duōshao qián", vi: "cái này bao nhiêu tiền" },
+        { hanzi: "我要这个。", pinyin: "wǒ yào zhège", vi: "tôi lấy cái này" },
+        { hanzi: "太贵了。", pinyin: "tài guì le", vi: "đắt quá" },
+        { hanzi: "我吃。", pinyin: "wǒ chī", vi: "tôi ăn" },
+        { hanzi: "我不吃。", pinyin: "wǒ bù chī", vi: "tôi không ăn", note: "吃 là thanh 1, 不 giữ bù." },
+        { hanzi: "水。", pinyin: "shuǐ", vi: "nước" },
+        { hanzi: "米饭。", pinyin: "mǐfàn", vi: "cơm" }
+      ]},
+      { type: "chars", chars: ["吃", "水", "要", "个", "不"] },
+      { type: "note", text: "Đặt 4 câu thật về bữa hôm nay. Khung gợi ý: 我吃米饭。我不吃…" }
+    ],
+    cards: [
+      { id: "duoshao", hanzi: "这个多少钱", pinyin: "zhège duōshao qián", vi: "cái này bao nhiêu tiền" },
+      { id: "yao-zhege", hanzi: "我要这个", pinyin: "wǒ yào zhège", vi: "tôi lấy cái này" },
+      { id: "taigui", hanzi: "太贵了", pinyin: "tài guì le", vi: "đắt quá" },
+      { id: "wochi", hanzi: "我吃", pinyin: "wǒ chī", vi: "tôi ăn" },
+      { id: "buchi", hanzi: "我不吃", pinyin: "wǒ bù chī", vi: "tôi không ăn" },
+      { id: "shui", hanzi: "水", pinyin: "shuǐ", vi: "nước" },
+      { id: "mifan", hanzi: "米饭", pinyin: "mǐfàn", vi: "cơm" }
+    ],
+    speak: [
+      { cue: "Hỏi giá món bạn hay mua.", answer: "这个多少钱？", pinyin: "zhège duōshao qián", say: "这个多少钱" },
+      { cue: "Nói bạn lấy món đó.", answer: "我要这个。", pinyin: "wǒ yào zhège", say: "我要这个" },
+      { cue: "Nói đắt quá.", answer: "太贵了。", pinyin: "tài guì le", say: "太贵了" },
+      { cue: "Nói bạn ăn cơm.", answer: "我吃米饭。", pinyin: "wǒ chī mǐfàn", say: "我吃米饭" }
+    ]
+  },
+  {
+    id: 13,
+    week: 2,
+    kind: "lesson",
+    title: "Ở đâu",
+    focus: "Hỏi chỗ và nói mình đang ở nhà. Giáo trình này dùng nǎr.",
+    doneWhen: "Bạn hỏi được nhà vệ sinh và nói được hôm nay, ngày mai, bây giờ.",
+    chars: ["在", "家", "今", "天", "明"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "厕所在哪儿？", pinyin: "cèsuǒ zài nǎr", vi: "nhà vệ sinh ở đâu" },
+        { hanzi: "我在家。", pinyin: "wǒ zài jiā", vi: "tôi ở nhà" },
+        { hanzi: "现在。", pinyin: "xiànzài", vi: "bây giờ" },
+        { hanzi: "今天。", pinyin: "jīntiān", vi: "hôm nay" },
+        { hanzi: "明天。", pinyin: "míngtiān", vi: "ngày mai" }
+      ]},
+      { type: "rule", text: "在这儿 zài zhèr = ở đây. 在那儿 zài nàr = ở kia. Nǎlǐ cũng nghe đúng. Chọn nǎr và dùng đều." },
+      { type: "chars", chars: ["在", "家", "今", "天", "明"] }
+    ],
+    cards: [
+      { id: "cesuo", hanzi: "厕所在哪儿", pinyin: "cèsuǒ zài nǎr", vi: "nhà vệ sinh ở đâu" },
+      { id: "zaijia", hanzi: "我在家", pinyin: "wǒ zài jiā", vi: "tôi ở nhà" },
+      { id: "xianzai", hanzi: "现在", pinyin: "xiànzài", vi: "bây giờ" },
+      { id: "jintian", hanzi: "今天", pinyin: "jīntiān", vi: "hôm nay" },
+      { id: "mingtian", hanzi: "明天", pinyin: "míngtiān", vi: "ngày mai" }
+    ],
+    speak: [
+      { cue: "Hỏi nhà vệ sinh.", answer: "厕所在哪儿？", pinyin: "cèsuǒ zài nǎr", say: "厕所在哪儿" },
+      { cue: "Nói bạn đang ở nhà.", answer: "我在家。", pinyin: "wǒ zài jiā", say: "我在家" },
+      { cue: "Nói “ngày mai”.", answer: "明天。", pinyin: "míngtiān", say: "明天" }
+    ]
+  },
+  {
+    id: 14,
+    week: 2,
+    kind: "review",
+    title: "Ôn tuần 2",
+    focus: "Sáu việc, nói một hơi, không nhìn giấy.",
+    doneWhen: "Bạn ghi âm xong 6 câu và đánh dấu câu nào còn phải nhìn giấy. Câu đó ngày 15 nói lại 10 lần.",
+    blocks: [
+      { type: "note", text: "Nói một hơi, ghi âm. Nghe lại, gắn mỗi câu một trong ba mức: đúng thanh, sai một tiếng, phải nhìn giấy." },
+      { type: "check", items: [
+        "Chào.",
+        "Tên, quốc tịch, đang là học sinh.",
+        "Xin nói chậm.",
+        "Hỏi giá một món bạn thật sự hay mua.",
+        "Hỏi nhà vệ sinh.",
+        "Tạm biệt."
+      ]}
+    ],
+    speak: [
+      { cue: "Chào, nói tên, nói bạn là người Việt Nam.", answer: "你好。我叫…。我是越南人。", say: "你好。我叫。我是越南人。" },
+      { cue: "Xin nói chậm.", answer: "请说慢一点。", pinyin: "qǐng shuō màn yìdiǎn", say: "请说慢一点" },
+      { cue: "Hỏi giá, rồi hỏi nhà vệ sinh, rồi tạm biệt.", answer: "这个多少钱？厕所在哪儿？再见。", say: "这个多少钱？厕所在哪儿？再见。" }
+    ]
+  },
+  {
+    id: 15,
+    week: 3,
+    kind: "lesson",
+    title: "是 và 吗",
+    focus: "Khẳng định, phủ định, và câu hỏi có phải không.",
+    doneWhen: "Bạn đặt được 6 câu về đồ vật và người thật quanh bạn.",
+    chars: ["老", "师", "学", "生", "吗"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我是学生。", pinyin: "wǒ shì xuéshēng", vi: "tôi là học sinh" },
+        { hanzi: "我不是老师。", pinyin: "wǒ bú shì lǎoshī", vi: "tôi không phải giáo viên" },
+        { hanzi: "你是越南人吗？", pinyin: "nǐ shì Yuènán rén ma", vi: "bạn là người Việt Nam không" },
+        { hanzi: "我是。", pinyin: "wǒ shì", vi: "đúng, tôi là" },
+        { hanzi: "我不是。", pinyin: "wǒ bú shì", vi: "không phải" }
+      ]},
+      { type: "note", text: "Đặt 6 câu thật: là vở, không phải sách, là điện thoại, bạn có phải sinh viên không." },
+      { type: "chars", chars: ["老", "师", "学", "生", "吗"], text: "吗 là trợ từ câu hỏi. Bộ 口 nhắc rằng nó gắn với câu nói." }
+    ],
+    cards: [
+      { id: "laoshi", hanzi: "老师", pinyin: "lǎoshī", vi: "giáo viên" },
+      { id: "ma", hanzi: "吗", pinyin: "ma", vi: "trợ từ câu hỏi có/không" },
+      { id: "bushi-wo", hanzi: "我不是", pinyin: "wǒ bú shì", vi: "tôi không phải" }
+    ],
+    speak: [
+      { cue: "Nói bạn là học sinh.", answer: "我是学生。", pinyin: "wǒ shì xuéshēng", say: "我是学生" },
+      { cue: "Nói bạn không phải giáo viên.", answer: "我不是老师。", pinyin: "wǒ bú shì lǎoshī", say: "我不是老师" },
+      { cue: "Hỏi người kia có phải người Việt Nam không.", answer: "你是越南人吗？", pinyin: "nǐ shì Yuènán rén ma", say: "你是越南人吗" }
+    ]
+  },
+  {
+    id: 16,
+    week: 3,
+    kind: "lesson",
+    title: "的",
+    focus: "Nói cái gì của ai. Đặt 5 cụm sở hữu thật.",
+    doneWhen: "Bạn nói được 5 cụm như điện thoại của tôi, nhà của tôi, tên của bạn.",
+    chars: ["的", "书", "那"],
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我的书", pinyin: "wǒ de shū", vi: "sách của tôi" },
+        { hanzi: "我的电话", pinyin: "wǒ de diànhuà", vi: "điện thoại của tôi", note: "电话, Hán Việt: điện thoại." },
+        { hanzi: "老师的书", pinyin: "lǎoshī de shū", vi: "sách của thầy cô" },
+        { hanzi: "这是我的书。", pinyin: "zhè shì wǒ de shū", vi: "đây là sách của tôi" },
+        { hanzi: "那是你的书吗？", pinyin: "nà shì nǐ de shū ma", vi: "kia là sách của bạn không" }
+      ]},
+      { type: "rule", text: "这 zhè = này. 那 nà = kia." },
+      { type: "chars", chars: ["的", "书", "那"] }
+    ],
+    cards: [
+      { id: "de", hanzi: "的", pinyin: "de", vi: "của" },
+      { id: "shu", hanzi: "书", pinyin: "shū", vi: "sách" },
+      { id: "zhe-shu", hanzi: "这是我的书", pinyin: "zhè shì wǒ de shū", vi: "đây là sách của tôi" },
+      { id: "na-shu", hanzi: "那是你的书吗", pinyin: "nà shì nǐ de shū ma", vi: "kia là sách của bạn không" }
+    ],
+    speak: [
+      { cue: "Nói “điện thoại của tôi”.", answer: "我的电话。", pinyin: "wǒ de diànhuà", say: "我的电话" },
+      { cue: "Nói “đây là sách của tôi”.", answer: "这是我的书。", pinyin: "zhè shì wǒ de shū", say: "这是我的书" },
+      { cue: "Hỏi “kia là sách của bạn không”.", answer: "那是你的书吗？", pinyin: "nà shì nǐ de shū ma", say: "那是你的书吗" }
+    ]
+  },
+  {
+    id: 17,
+    week: 3,
+    kind: "lesson",
+    title: "有 và 没有",
+    focus: "Có và không có. Nhớ nghĩa bằng Hán Việt, đọc bằng pinyin.",
+    doneWhen: "Bạn nói được một câu có, một câu không có, và câu hỏi về thời gian.",
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我有一本书。", pinyin: "wǒ yǒu yì běn shū", vi: "tôi có một quyển sách", note: "本 là lượng từ của sách. 一 trước thanh 3 đọc yì." },
+        { hanzi: "我没有车。", pinyin: "wǒ méiyǒu chē", vi: "tôi không có xe" },
+        { hanzi: "你有时间吗？", pinyin: "nǐ yǒu shíjiān ma", vi: "bạn có thời gian không" }
+      ]},
+      {
+        type: "table",
+        headers: ["Chữ", "Pinyin", "Hán Việt", "Nghĩa dùng"],
+        rows: [
+          ["时间", "shíjiān", "thời gian", "thời gian"],
+          ["电话", "diànhuà", "điện thoại", "điện thoại"],
+          ["学生", "xuéshēng", "học sinh", "học sinh, sinh viên"],
+          ["中国", "Zhōngguó", "Trung Quốc", "Trung Quốc"],
+          ["越南", "Yuènán", "Việt Nam", "Việt Nam"]
+        ]
+      },
+      { type: "rule", text: "Hán Việt chỉ để nhớ nghĩa. 时间 đọc shíjiān, không đọc “thời gian”." }
+    ],
+    cards: [
+      { id: "you", hanzi: "有", pinyin: "yǒu", vi: "có" },
+      { id: "meiyou", hanzi: "没有", pinyin: "méiyǒu", vi: "không có" },
+      { id: "shijian", hanzi: "时间", pinyin: "shíjiān", vi: "thời gian", note: "Hán Việt: thời gian." },
+      { id: "dianhua", hanzi: "电话", pinyin: "diànhuà", vi: "điện thoại" },
+      { id: "zhongguo", hanzi: "中国", pinyin: "Zhōngguó", vi: "Trung Quốc" }
+    ],
+    speak: [
+      { cue: "Nói bạn có một quyển sách.", answer: "我有一本书。", pinyin: "wǒ yǒu yì běn shū", say: "我有一本书" },
+      { cue: "Nói bạn không có xe.", answer: "我没有车。", pinyin: "wǒ méiyǒu chē", say: "我没有车" },
+      { cue: "Hỏi người kia có thời gian không.", answer: "你有时间吗？", pinyin: "nǐ yǒu shíjiān ma", say: "你有时间吗" }
+    ]
+  },
+  {
+    id: 18,
+    week: 3,
+    kind: "lesson",
+    title: "Số 11–99 và ngày tháng",
+    focus: "Nói được hôm nay là ngày mấy.",
+    doneWhen: "Bạn nói được ngày hôm nay và ngày sinh của mình theo mẫu.",
+    chars: ["月", "日", "号"],
+    blocks: [
+      { type: "lines", lead: "Đọc số.", items: [
+        { text: "shí yī", hint: "11" },
+        { text: "shí èr", hint: "12" },
+        { text: "èr shí", hint: "20" },
+        { text: "èr shí sì", hint: "24" },
+        { text: "sān shí", hint: "30" },
+        { text: "jiǔ shí jiǔ", hint: "99" }
+      ]},
+      { type: "phrases", items: [
+        { hanzi: "今天是十二月五号。", pinyin: "jīntiān shì shí'èr yuè wǔ hào", vi: "hôm nay là ngày 5 tháng 12", note: "Đổi thành đúng ngày bạn đang học." },
+        { hanzi: "我的生日是…月…号。", pinyin: "wǒ de shēngrì shì … yuè … hào", vi: "sinh nhật tôi là ngày … tháng …" }
+      ]},
+      { type: "rule", text: "Giáo trình này nói 号 khi đọc ngày. 日 dùng khi viết. 月 là tháng." },
+      { type: "chars", chars: ["月", "日", "号"] }
+    ],
+    cards: [
+      { id: "yue", hanzi: "月", pinyin: "yuè", vi: "tháng" },
+      { id: "haori", hanzi: "号", pinyin: "hào", vi: "ngày (khi nói)" },
+      { id: "jintian-shi", hanzi: "今天是…月…号", pinyin: "jīntiān shì … yuè … hào", vi: "hôm nay là ngày … tháng …" }
+    ],
+    speak: [
+      { cue: "Nói hôm nay là ngày mấy, tháng mấy.", answer: "今天是…月…号。", pinyin: "jīntiān shì … yuè … hào", say: "今天是十二月五号" },
+      { cue: "Nói ngày sinh của bạn.", answer: "我的生日是…月…号。", pinyin: "wǒ de shēngrì shì … yuè … hào" },
+      { cue: "Đọc 24 và 99.", answer: "二十四、九十九", pinyin: "èr shí sì, jiǔ shí jiǔ", say: "二十四。九十九。" }
+    ]
+  },
+  {
+    id: 19,
+    week: 3,
+    kind: "lesson",
+    title: "Gia đình",
+    focus: "Điền đúng nhà bạn, không học câu của người khác.",
+    doneWhen: "Bạn nói được có hay không có anh, chị, em trong nhà mình.",
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "爸爸", pinyin: "bàba", vi: "bố" },
+        { hanzi: "妈妈", pinyin: "māma", vi: "mẹ" },
+        { hanzi: "哥哥", pinyin: "gēge", vi: "anh trai" },
+        { hanzi: "姐姐", pinyin: "jiějie", vi: "chị gái" },
+        { hanzi: "弟弟", pinyin: "dìdi", vi: "em trai" },
+        { hanzi: "妹妹", pinyin: "mèimei", vi: "em gái" },
+        { hanzi: "我有一个姐姐。", pinyin: "wǒ yǒu yí gè jiějie", vi: "tôi có một chị gái", note: "一个: 一 đọc yí vì 个 là thanh 4. Sửa câu cho đúng nhà bạn." },
+        { hanzi: "我没有哥哥。", pinyin: "wǒ méiyǒu gēge", vi: "tôi không có anh trai" }
+      ]},
+      { type: "rule", text: "Lượng từ người trong câu đếm thường ngày là 个 gè. 一 trước 个 đọc yí." }
+    ],
+    cards: [
+      { id: "gege", hanzi: "哥哥", pinyin: "gēge", vi: "anh trai" },
+      { id: "jiejie", hanzi: "姐姐", pinyin: "jiějie", vi: "chị gái" },
+      { id: "didi", hanzi: "弟弟", pinyin: "dìdi", vi: "em trai" },
+      { id: "meimei", hanzi: "妹妹", pinyin: "mèimei", vi: "em gái" },
+      { id: "yige", hanzi: "一个", pinyin: "yí gè", vi: "một (người, cái)", note: "一 đổi thành yí." }
+    ],
+    speak: [
+      { cue: "Nói bạn có hay không có chị gái, đúng nhà bạn.", answer: "我有一个姐姐。 hoặc 我没有姐姐。", say: "我有一个姐姐" },
+      { cue: "Nói bạn có hay không có anh trai.", answer: "我有一个哥哥。 hoặc 我没有哥哥。", say: "我没有哥哥" }
+    ]
+  },
+  {
+    id: 20,
+    week: 3,
+    kind: "lesson",
+    title: "Giờ",
+    focus: "Nói giờ bạn dậy, giờ bạn học, giờ bạn ngủ.",
+    doneWhen: "Ba câu về giờ của chính bạn đã được ghi âm.",
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "三点十分", pinyin: "sān diǎn shí fēn", vi: "3 giờ 10" },
+        { hanzi: "三点半", pinyin: "sān diǎn bàn", vi: "3 giờ rưỡi" },
+        { hanzi: "现在几点？", pinyin: "xiànzài jǐ diǎn", vi: "bây giờ mấy giờ" }
+      ]},
+      { type: "rule", text: "Mẫu: …点…分. Rưỡi là 半. Nói ba giờ thật của bạn: dậy, học, ngủ." },
+      { type: "chars", chars: ["点", "分", "半"] }
+    ],
+    chars: ["点", "分", "半"],
+    cards: [
+      { id: "dian", hanzi: "点", pinyin: "diǎn", vi: "giờ" },
+      { id: "fen", hanzi: "分", pinyin: "fēn", vi: "phút" },
+      { id: "ban", hanzi: "半", pinyin: "bàn", vi: "rưỡi" },
+      { id: "jidian", hanzi: "现在几点", pinyin: "xiànzài jǐ diǎn", vi: "bây giờ mấy giờ" }
+    ],
+    speak: [
+      { cue: "Hỏi bây giờ mấy giờ.", answer: "现在几点？", pinyin: "xiànzài jǐ diǎn", say: "现在几点" },
+      { cue: "Nói 3 giờ 10 và 3 giờ rưỡi.", answer: "三点十分。三点半。", pinyin: "sān diǎn shí fēn. sān diǎn bàn", say: "三点十分。三点半。" },
+      { cue: "Nói giờ bạn dậy, chỉ cần số giờ.", answer: "…点。", pinyin: "… diǎn" },
+      { cue: "Nói giờ bạn ngủ.", answer: "Nói số giờ thật của bạn.", pinyin: "… diǎn" }
+    ]
+  },
+  {
+    id: 21,
+    week: 3,
+    kind: "review",
+    title: "Ôn tuần 3",
+    focus: "Sáu câu về bạn, viết rồi đọc. Vấp tiếng nào thì đọc lại cả câu.",
+    doneWhen: "Bạn đọc được đoạn của mình khi chỉ nhìn chữ Hán.",
+    blocks: [
+      { type: "note", text: "Viết sáu câu về đúng đời bạn. Dưới đây là khung mẫu, sửa cho đúng trước khi đọc." },
+      { type: "phrases", items: [
+        { hanzi: "我叫…。", pinyin: "wǒ jiào…", vi: "tên" },
+        { hanzi: "我是越南人。", pinyin: "wǒ shì Yuènán rén", vi: "người Việt Nam" },
+        { hanzi: "我是学生。", pinyin: "wǒ shì xuéshēng", vi: "là học sinh, hoặc đổi thành 我不是学生" },
+        { hanzi: "我有一个姐姐。", pinyin: "wǒ yǒu yí gè jiějie", vi: "anh chị em, sửa theo nhà bạn" },
+        { hanzi: "今天是十二月五号。", pinyin: "jīntiān shì shí'èr yuè wǔ hào", vi: "hôm nay ngày mấy, đổi cho đúng" },
+        { hanzi: "现在五点。", pinyin: "xiànzài wǔ diǎn", vi: "bây giờ mấy giờ, đổi cho đúng" }
+      ]}
+    ],
+    speak: [
+      { cue: "Đọc cả đoạn 6 câu về bạn, không nhìn pinyin.", answer: "Tên, người Việt Nam, học sinh hay không, anh chị em, ngày, giờ.", say: "我叫。我是越南人。我是学生。我有一个姐姐。今天是十二月五号。现在五点。" }
+    ]
+  },
+  {
+    id: 22,
+    week: 4,
+    kind: "lesson",
+    title: "Lượng từ",
+    focus: "个 dùng rộng. Thêm đúng 4 lượng từ, gắn với đồ bạn có.",
+    doneWhen: "Bạn nói được một cốc nước và nhà bạn có mấy người.",
+    blocks: [
+      {
+        type: "table",
+        headers: ["Lượng từ", "Dùng với", "Câu"],
+        rows: [
+          ["个 gè", "người, nhiều vật", "一个人 yí gè rén"],
+          ["本 běn", "sách, vở", "一本书 yì běn shū"],
+          ["杯 bēi", "cốc", "一杯水 yì bēi shuǐ"],
+          ["口 kǒu", "người trong nhà", "三口人 sān kǒu rén"]
+        ]
+      },
+      { type: "phrases", items: [
+        { hanzi: "我要一杯水。", pinyin: "wǒ yào yì bēi shuǐ", vi: "tôi muốn một cốc nước", note: "杯 thanh 1, nên 一 đọc yì." },
+        { hanzi: "我家有三口人。", pinyin: "wǒ jiā yǒu sān kǒu rén", vi: "nhà tôi có ba người", note: "Đổi số cho đúng nhà bạn." }
+      ]}
+    ],
+    cards: [
+      { id: "ben", hanzi: "本", pinyin: "běn", vi: "quyển (sách, vở)" },
+      { id: "bei", hanzi: "杯", pinyin: "bēi", vi: "cốc" },
+      { id: "kou", hanzi: "口", pinyin: "kǒu", vi: "miệng; cũng đếm người trong nhà" },
+      { id: "yibeishui", hanzi: "我要一杯水", pinyin: "wǒ yào yì bēi shuǐ", vi: "tôi muốn một cốc nước" }
+    ],
+    speak: [
+      { cue: "Gọi một cốc nước.", answer: "我要一杯水。", pinyin: "wǒ yào yì bēi shuǐ", say: "我要一杯水" },
+      { cue: "Nói nhà bạn có mấy người.", answer: "我家有…口人。", pinyin: "wǒ jiā yǒu … kǒu rén", say: "我家有三口人" },
+      { cue: "Nói một quyển sách.", answer: "一本书。", pinyin: "yì běn shū", say: "一本书" }
+    ]
+  },
+  {
+    id: 23,
+    week: 4,
+    kind: "lesson",
+    title: "Muốn và không muốn",
+    focus: "想 là muốn, dự định. 要 là cần, sẽ lấy.",
+    doneWhen: "Bạn đặt được 4 câu 想 về việc thật trong tuần này.",
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我想学中文。", pinyin: "wǒ xiǎng xué Zhōngwén", vi: "tôi muốn học tiếng Trung" },
+        { hanzi: "我今天不想出门。", pinyin: "wǒ jīntiān bù xiǎng chū mén", vi: "hôm nay tôi không muốn ra ngoài" },
+        { hanzi: "你要水吗？", pinyin: "nǐ yào shuǐ ma", vi: "bạn lấy nước không" },
+        { hanzi: "我不要，谢谢。", pinyin: "wǒ bú yào, xièxie", vi: "tôi không lấy, cảm ơn", note: "要 thanh 4, nên 不 đọc bú." }
+      ]},
+      { type: "rule", text: "Đặt 4 câu 想 về việc thật tuần này. 不想 là không muốn. 不要 là không lấy, không cần." }
+    ],
+    cards: [
+      { id: "xiang", hanzi: "想", pinyin: "xiǎng", vi: "muốn, dự định" },
+      { id: "yao", hanzi: "要", pinyin: "yào", vi: "cần, sẽ lấy" },
+      { id: "chumen", hanzi: "出门", pinyin: "chū mén", vi: "ra ngoài" }
+    ],
+    speak: [
+      { cue: "Nói bạn muốn học tiếng Trung.", answer: "我想学中文。", pinyin: "wǒ xiǎng xué Zhōngwén", say: "我想学中文" },
+      { cue: "Nói một việc bạn muốn làm tuần này.", answer: "我想…", pinyin: "wǒ xiǎng…" },
+      { cue: "Từ chối nước và cảm ơn.", answer: "我不要，谢谢。", pinyin: "wǒ bú yào, xièxie", say: "我不要，谢谢" }
+    ]
+  },
+  {
+    id: 24,
+    week: 4,
+    kind: "lesson",
+    title: "Ở đâu, đến đâu",
+    focus: "在 là đang ở. 去 là đi. 来 là đến.",
+    doneWhen: "Bạn nói được mình đang học ở nhà, và ngày mai có đi hay không.",
+    blocks: [
+      { type: "phrases", items: [
+        { hanzi: "我在家学习。", pinyin: "wǒ zài jiā xuéxí", vi: "tôi học ở nhà" },
+        { hanzi: "我去学校。", pinyin: "wǒ qù xuéxiào", vi: "tôi đi học / đi tới trường" },
+        { hanzi: "你去哪儿？", pinyin: "nǐ qù nǎr", vi: "bạn đi đâu" },
+        { hanzi: "我明天不去。", pinyin: "wǒ míngtiān bú qù", vi: "ngày mai tôi không đi", note: "去 thanh 4, nên 不 đọc bú." }
+      ]},
+      { type: "rule", text: "Chỗ ở đứng với 在. Hướng đi đứng với 去 hoặc 来." }
+    ],
+    cards: [
+      { id: "xuexi", hanzi: "学习", pinyin: "xuéxí", vi: "học" },
+      { id: "qu", hanzi: "去", pinyin: "qù", vi: "đi" },
+      { id: "lai", hanzi: "来", pinyin: "lái", vi: "đến" },
+      { id: "xuexiao", hanzi: "学校", pinyin: "xuéxiào", vi: "trường học" }
+    ],
+    speak: [
+      { cue: "Nói bạn học ở nhà.", answer: "我在家学习。", pinyin: "wǒ zài jiā xuéxí", say: "我在家学习" },
+      { cue: "Hỏi người kia đi đâu.", answer: "你去哪儿？", pinyin: "nǐ qù nǎr", say: "你去哪儿" },
+      { cue: "Nói ngày mai bạn không đi.", answer: "我明天不去。", pinyin: "wǒ míngtiān bú qù", say: "我明天不去" }
+    ]
+  },
+  {
+    id: 25,
+    week: 4,
+    kind: "lesson",
+    title: "Bài nói 8 câu",
+    focus: "Lần 1–2 nhìn chữ. Lần 3 nhìn nghĩa tiếng Việt. Lần 4–5 không nhìn gì.",
+    doneWhen: "Bạn nói được 8 câu không nhìn, đúng đời mình.",
+    blocks: [
+      { type: "note", text: "Sửa chỗ trống cho đúng đời bạn trước khi học thuộc. Đọc 5 lần theo đúng thứ tự trên." },
+      { type: "phrases", items: [
+        { hanzi: "你好。", pinyin: "ní hǎo", vi: "chào" },
+        { hanzi: "我叫…。", pinyin: "wǒ jiào…", vi: "tên bạn" },
+        { hanzi: "我是越南人。我是学生。", pinyin: "wǒ shì Yuènán rén. wǒ shì xuéshēng", vi: "người Việt Nam, là học sinh" },
+        { hanzi: "我家有…口人。", pinyin: "wǒ jiā yǒu … kǒu rén", vi: "nhà có mấy người" },
+        { hanzi: "我想学中文。", pinyin: "wǒ xiǎng xué Zhōngwén", vi: "muốn học tiếng Trung" },
+        { hanzi: "我现在在家。", pinyin: "wǒ xiànzài zài jiā", vi: "bây giờ đang ở nhà" },
+        { hanzi: "请说慢一点。", pinyin: "qǐng shuō màn yìdiǎn", vi: "xin nói chậm" },
+        { hanzi: "谢谢。再见。", pinyin: "xièxie. zàijiàn", vi: "cảm ơn, tạm biệt" }
+      ]}
+    ],
+    speak: [
+      { cue: "Chào và nói tên.", answer: "你好。我叫…。", say: "你好。我叫。" },
+      { cue: "Quốc tịch và vai vế.", answer: "我是越南人。我是学生。", say: "我是越南人。我是学生。" },
+      { cue: "Nhà có mấy người, và bạn muốn học tiếng Trung.", answer: "我家有…口人。我想学中文。", say: "我家有三口人。我想学中文。" },
+      { cue: "Đang ở đâu, nhờ nói chậm, cảm ơn, tạm biệt.", answer: "我现在在家。请说慢一点。谢谢。再见。", say: "我现在在家。请说慢一点。谢谢。再见。" }
+    ]
+  },
+  {
+    id: 26,
+    week: 4,
+    kind: "review",
+    title: "Nghe lại chính mình",
+    focus: "Nghe bản ghi ngày 25. Chữa từng tiếng sai thanh, rồi nói lại cả câu.",
+    doneWhen: "Mỗi tiếng sai đã được nói đối lập 4 thanh, và cả câu đã được nói lại.",
+    blocks: [
+      { type: "note", text: "Nghe bản ghi ngày 25. Chép những tiếng bạn nghe là sai thanh, bằng tai, chưa nhìn chữ. Rồi đối chiếu." },
+      { type: "check", items: [
+        "Đã nghe lại bản ghi ngày 25.",
+        "Đã chép tiếng sai thanh ra giấy.",
+        "Mỗi tiếng sai: nói đủ 4 thanh, rồi nói lại cả câu."
+      ]},
+      { type: "rule", text: "Chưa mở bài mới. Nếu có app khác đang học dở, chỉ làm lại một bài cũ và chú ý thanh." }
+    ],
+    speak: [
+      { cue: "Nói lại bài 8 câu của ngày 25, không giấy.", answer: "Bài ngày 25.", say: "你好。我叫。我是越南人。我是学生。我家有三口人。我想学中文。我现在在家。请说慢一点。谢谢。再见。" }
+    ]
+  },
+  {
+    id: 27,
+    week: 4,
+    kind: "gate",
+    title: "Cửa ải tháng 1",
+    focus: "Làm một lần, 25 phút, không ôn ngay trước đó.",
+    doneWhen: "Qua cửa khi nghe lại vẫn phân được 4 thanh, nói hết không dừng quá 5 giây, và dịch miệng đúng 6/8 câu.",
+    gate: {
+      read: [
+        "mā má mǎ mà",
+        "shī shí shǐ shì",
+        "jū qú xǔ yù",
+        "zhāng cháng shǎng rì",
+        "chén / chéng",
+        "lán / láng",
+        "ní hǎo",
+        "bú shì",
+        "yí gè",
+        "yì tiān"
+      ],
+      readSay: "妈。麻。马。骂。是。你好。不是。一个。一天。",
+      chars: [
+        ["tôi", "我"],
+        ["bạn", "你"],
+        ["tốt", "好"],
+        ["là", "是"],
+        ["không", "不"],
+        ["người", "人"],
+        ["Trung Quốc", "中国"],
+        ["nước (nước uống)", "水"],
+        ["ăn", "吃"],
+        ["hôm nay", "今天"]
+      ],
+      lines: [
+        ["Xin chào, tôi tên là…", "你好。我叫…。", "ní hǎo. wǒ jiào…"],
+        ["Tôi là người Việt Nam.", "我是越南人。", "wǒ shì Yuènán rén"],
+        ["Tôi không biết nói tiếng Trung.", "我不会说中文。", "wǒ bú huì shuō Zhōngwén"],
+        ["Xin nói chậm một chút.", "请说慢一点。", "qǐng shuō màn yìdiǎn"],
+        ["Cái này bao nhiêu tiền?", "这个多少钱？", "zhège duōshao qián"],
+        ["Tôi ở nhà.", "我在家。", "wǒ zài jiā"],
+        ["Tôi muốn học tiếng Trung.", "我想学中文。", "wǒ xiǎng xué Zhōngwén"],
+        ["Cảm ơn, tạm biệt.", "谢谢。再见。", "xièxie. zàijiàn"]
+      ]
+    }
+  }
+];
+
+function weekChars(week) {
+  const set = [];
+  DAYS.filter((d) => d.week === week).forEach((d) => {
+    (d.chars || []).forEach((c) => {
+      if (!set.includes(c)) set.push(c);
+    });
+  });
+  return set;
+}
+
+const TONE_OF = {};
+"āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹ".split("").forEach((ch) => {
+  const base = { ā: "a", á: "a", ǎ: "a", à: "a", ē: "e", é: "e", ě: "e", è: "e", ī: "i", í: "i", ǐ: "i", ì: "i", ō: "o", ó: "o", ǒ: "o", ò: "o", ū: "u", ú: "u", ǔ: "u", ù: "u", ǖ: "ü", ǘ: "ü", ǚ: "ü", ǜ: "ü", ń: "n", ň: "n", ǹ: "n" }[ch];
+  const tone = "āēīōūǖ".includes(ch) ? 1 : "áéíóúǘń".includes(ch) ? 2 : "ǎěǐǒǔǚň".includes(ch) ? 3 : 4;
+  TONE_OF[ch] = [base, tone];
+});
+
+function parseTones(pinyin) {
+  const re = /(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?([aāáǎàeēéěèiīíǐìoōóǒòuūúǔùüǖǘǚǜv:]+)(ng|n|r)?/gi;
+  const out = [];
+  const text = String(pinyin || "").replace(/[.…·]/g, " ");
+  let match = re.exec(text);
+  while (match) {
+    const raw = match[0];
+    let tone = 0;
+    let plain = "";
+    for (const ch of raw) {
+      if (TONE_OF[ch]) {
+        plain += TONE_OF[ch][0];
+        tone = TONE_OF[ch][1];
+      } else {
+        plain += ch.toLowerCase();
+      }
+    }
+    if (/[aeiouüv]/.test(plain)) out.push({ text: plain, tone, label: raw });
+    match = re.exec(text);
+  }
+  return out;
+}
+
+function hanziOnly(value) {
+  return String(value || "").replace(/[^\u3400-\u9fff]/g, "");
+}
+
+function toneName(tone) {
+  return { 0: "thanh nhẹ", 1: "thanh 1, cao bằng", 2: "thanh 2, đi lên", 3: "thanh 3, hạ rồi lên", 4: "thanh 4, rơi xuống" }[tone] || "thanh";
+}
+
+function modelShape(tone) {
+  return {
+    1: [0, 0, 0, 0, 0, 0, 0, 0],
+    2: [-2.2, -1.7, -1.1, -0.4, 0.4, 1.1, 1.8, 2.4],
+    3: [0.8, 0, -1.2, -2.2, -2.2, -1.2, 0.2, 1],
+    4: [2.4, 1.8, 1.1, 0.4, -0.4, -1.2, -1.9, -2.5],
+    0: [0.2, 0.1, 0, 0, -0.2, -0.3, -0.3, -0.4]
+  }[tone] || [0, 0, 0, 0, 0, 0, 0, 0];
+}
+
+function adviceFor(expected, heard, slope, dip) {
+  if (expected === 0) {
+    return Math.abs(slope) < 2
+      ? "Tiếng nhẹ ổn: ngắn, không kéo thành một thanh riêng."
+      : "Tiếng này phải nhẹ và ngắn. Bạn đang đọc thành một thanh rõ.";
+  }
+  if (heard === expected) {
+    return {
+      1: "Thanh 1 đúng hình: cao và bằng.",
+      2: "Thanh 2 đúng hình: có kéo lên cuối tiếng.",
+      3: "Thanh 3 đúng hình: có hạ xuống trước khi lên.",
+      4: "Thanh 4 đúng hình: rơi dứt từ cao xuống."
+    }[expected];
+  }
+  const heardLine = {
+    1: "Giọng bạn đang đi ngang.",
+    2: "Giọng bạn đang kéo lên.",
+    3: "Giọng bạn hạ giữa tiếng.",
+    4: "Giọng bạn đang rơi xuống."
+  }[heard];
+  const fix = {
+    1: "Thanh 1 phải giữ cao, bằng, không rơi. Người Việt hay đọc thanh này chưa đủ cao.",
+    2: "Thanh 2 phải bắt đầu thấp hơn rồi kéo rõ lên. Đừng đọc ngang.",
+    3: "Thanh 3 phải xuống thấp trước, rồi mới lên. Đừng lên quá sớm như thanh hỏi.",
+    4: "Thanh 4 phải rơi mạnh và dứt. Đừng dừng giữa chừng như thanh huyền."
+  }[expected];
+  const extra = slope > 1.2 ? " Cuối tiếng đang cao hơn đầu tiếng." : slope < -1.2 ? " Cuối tiếng đang thấp hơn đầu tiếng." : "";
+  return `${heardLine}${extra} ${fix}`;
+}
+
+function judgeShape(semi, expected) {
+  const start = (semi[0] + semi[1]) / 2;
+  const mid = (semi[3] + semi[4]) / 2;
+  const end = (semi[6] + semi[7]) / 2;
+  const slope = end - start;
+  const dip = Math.min(start, end) - mid;
+  let heard = 1;
+  if (dip > 1.8 && mid < start - 1) heard = 3;
+  else if (slope >= 2.2) heard = 2;
+  else if (slope <= -2.2) heard = 4;
+  let percent = 40;
+  if (expected === 0) {
+    const movement = Math.abs(slope) + Math.max(0, dip);
+    percent = movement < 2.2 ? 92 : Math.max(35, Math.round(90 - movement * 12));
+    return { percent, heard, note: adviceFor(0, heard, slope, dip), match: movement < 2.2 };
+  }
+  const match = heard === expected;
+  if (match) {
+    if (expected === 1) percent = Math.round(Math.max(76, 100 - Math.abs(slope) * 8));
+    if (expected === 2) percent = Math.round(Math.min(100, 72 + slope * 6));
+    if (expected === 4) percent = Math.round(Math.min(100, 72 + (-slope) * 6));
+    if (expected === 3) percent = Math.round(Math.min(100, 72 + dip * 8));
+  } else if (expected === 2 && slope > 0.8) percent = 58;
+  else if (expected === 4 && slope < -0.8) percent = 58;
+  else if (expected === 1 && Math.abs(slope) < 1.4) percent = 64;
+  else if (expected === 3 && dip > 0.7) percent = 60;
+  return { percent, heard, note: adviceFor(expected, heard, slope, dip), match };
+}
+
+function detectPitch(frame, sampleRate) {
+  let energy = 0;
+  for (let i = 0; i < frame.length; i += 1) energy += frame[i] * frame[i];
+  if (energy / frame.length < 0.0004) return 0;
+  const minLag = Math.floor(sampleRate / 400);
+  const maxLag = Math.min(Math.floor(sampleRate / 75), frame.length - 2);
+  const diff = new Float32Array(maxLag + 1);
+  for (let lag = 1; lag <= maxLag; lag += 1) {
+    let sum = 0;
+    for (let i = 0; i < frame.length - lag; i += 1) {
+      const delta = frame[i] - frame[i + lag];
+      sum += delta * delta;
+    }
+    diff[lag] = sum;
+  }
+  const cmnd = new Float32Array(maxLag + 1);
+  cmnd[0] = 1;
+  let running = 0;
+  for (let lag = 1; lag <= maxLag; lag += 1) {
+    running += diff[lag];
+    cmnd[lag] = running ? (diff[lag] * lag) / running : 1;
+  }
+  let lag = minLag;
+  while (lag <= maxLag && cmnd[lag] > 0.16) lag += 1;
+  if (lag > maxLag) return 0;
+  while (lag + 1 <= maxLag && cmnd[lag + 1] < cmnd[lag]) lag += 1;
+  if (cmnd[lag] > 0.16) return 0;
+  return sampleRate / lag;
+}
+
+function pitchTrack(samples, sampleRate) {
+  const frame = Math.floor(sampleRate * 0.04);
+  const hop = Math.floor(sampleRate * 0.01);
+  const track = [];
+  for (let i = 0; i + frame < samples.length; i += hop) {
+    track.push(detectPitch(samples.subarray(i, i + frame), sampleRate));
+  }
+  for (let i = 1; i < track.length - 1; i += 1) {
+    if (track[i] && track[i - 1] && Math.abs(12 * Math.log2(track[i] / track[i - 1])) > 8) track[i] = track[i - 1];
+  }
+  return track;
+}
+
+function voicedIslands(track) {
+  const islands = [];
+  let start = -1;
+  for (let i = 0; i <= track.length; i += 1) {
+    const voiced = i < track.length && track[i] > 0;
+    if (voiced && start < 0) start = i;
+    if (!voiced && start >= 0) {
+      if (i - start >= 8) islands.push(track.slice(start, i).filter((hz) => hz > 0));
+      start = -1;
+    }
+  }
+  return islands;
+}
+
+function shapeOf(hzList) {
+  const ref = hzList.slice().sort((a, b) => a - b)[Math.floor(hzList.length / 2)];
+  const semi = hzList.map((hz) => 12 * Math.log2(hz / ref));
+  const out = [];
+  for (let i = 0; i < 8; i += 1) {
+    const at = Math.min(semi.length - 1, Math.round((i / 7) * (semi.length - 1)));
+    out.push(semi[at]);
+  }
+  return out;
+}
+
+function contourSvg(points, color) {
+  const width = 160;
+  const height = 56;
+  const min = -4;
+  const max = 4;
+  const cmds = points.map((point, index) => {
+    const x = 6 + (index / Math.max(1, points.length - 1)) * (width - 12);
+    const clamped = Math.max(min, Math.min(max, point));
+    const y = 6 + (1 - (clamped - min) / (max - min)) * (height - 12);
+    return `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(" ");
+  return `<svg class="contour" viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${cmds}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"></path></svg>`;
+}
+
+function analyzeChannel(samples, sampleRate, item, heardText) {
+  const expected = parseTones(item.pinyin || item.answer || "");
+  if (!expected.length) {
+    return { percent: 0, notes: ["Câu này không có thanh để chấm. Nghe lại bản ghi của bạn."], syllables: [] };
+  }
+  const islands = voicedIslands(pitchTrack(samples, sampleRate)).filter((list) => list.length >= 6);
+  if (!islands.length) {
+    return { percent: 0, notes: ["Chưa nghe thấy giọng. Đưa miệng gần mic và đọc lại, rõ hơn một chút."], syllables: [] };
+  }
+  let used = islands;
+  if (used.length > expected.length) used = used.sort((a, b) => b.length - a.length).slice(0, expected.length);
+  const syllables = [];
+  if (expected.length > 1 && used.length === 1) {
+    const judged = judgeShape(shapeOf(used[0]), expected[0].tone);
+    return {
+      percent: Math.min(50, judged.percent),
+      notes: [`Bạn đọc dính ${expected.length} tiếng thành một hơi. Dừng rất ngắn giữa từng tiếng, rồi chấm lại. Tiếng đầu (${expected[0].label}): ${judged.note}`],
+      syllables: []
+    };
+  }
+  const count = Math.min(expected.length, used.length);
+  for (let i = 0; i < count; i += 1) {
+    const judged = judgeShape(shapeOf(used[i]), expected[i].tone);
+    syllables.push({
+      label: expected[i].label,
+      percent: judged.percent,
+      note: judged.note,
+      user: shapeOf(used[i]),
+      model: modelShape(expected[i].tone),
+      index: i + 1
+    });
+  }
+  if (used.length < expected.length) {
+    syllables.push({
+      label: "thiếu tiếng",
+      percent: 0,
+      note: `Mới nghe ${used.length} tiếng, câu cần ${expected.length} tiếng. Đọc hết, đừng nuốt tiếng cuối.`,
+      user: [],
+      model: [],
+      index: used.length + 1
+    });
+  }
+  let percent = Math.round(syllables.reduce((sum, item) => sum + item.percent, 0) / syllables.length);
+  const notes = [];
+  const worst = syllables.slice().sort((a, b) => a.percent - b.percent)[0];
+  if (worst && worst.percent < 80) notes.push(`Sai ở tiếng ${worst.index} (${worst.label}). ${worst.note}`);
+  else notes.push("Các thanh đều đúng hình. Giữ cách đọc này.");
+  const target = hanziOnly(item.say || item.answer);
+  const heard = hanziOnly(heardText);
+  if (target && heard) {
+    if (heard === target || heard.includes(target) || target.includes(heard)) {
+      notes.push(`Máy nghe đúng chữ ${target}.`);
+    } else {
+      percent = Math.max(20, percent - 15);
+      notes.unshift(`Máy nghe thành 「${heard}」, không phải 「${target}」. Đọc chậm lại từng tiếng.`);
+    }
+  }
+  return { percent, notes, syllables };
+}
+
+function gradeWriting(input, item) {
+  const raw = String(input || "").trim();
+  const targetHan = hanziOnly(item.answer);
+  const expected = parseTones(item.pinyin || "");
+  if (!raw) return { percent: 0, notes: ["Bạn chưa viết gì."] };
+  const userHan = hanziOnly(raw);
+  if (userHan && targetHan) {
+    const length = Math.max(userHan.length, targetHan.length);
+    let same = 0;
+    const bits = [];
+    for (let i = 0; i < length; i += 1) {
+      if (userHan[i] === targetHan[i]) same += 1;
+      else bits.push(`Chữ thứ ${i + 1}: bạn viết 「${userHan[i] || "thiếu"}」, đúng là 「${targetHan[i] || "không có chữ này"}」.`);
+    }
+    const percent = Math.round((same / length) * 100);
+    if (!bits.length) return { percent: 100, notes: [`Đúng ${targetHan}.`] };
+    if (userHan.length !== targetHan.length) bits.push(`Bạn viết ${userHan.length} chữ, câu cần ${targetHan.length} chữ.`);
+    return { percent, notes: bits };
+  }
+  const userTones = parseTones(raw);
+  if (!expected.length || !userTones.length) {
+    return { percent: 0, notes: [`Chưa đúng. Viết ${targetHan || item.pinyin}.`] };
+  }
+  const length = Math.max(userTones.length, expected.length);
+  let score = 0;
+  const bits = [];
+  for (let i = 0; i < length; i += 1) {
+    const got = userTones[i];
+    const want = expected[i];
+    if (!got || !want) {
+      bits.push(got ? `Thừa tiếng ${got.label}.` : `Thiếu tiếng ${want.label}.`);
+      continue;
+    }
+    const sameSound = got.text.replace(/ü/g, "v") === want.text.replace(/ü/g, "v");
+    if (sameSound && got.tone === want.tone) score += 1;
+    else if (sameSound && !got.tone) {
+      score += 0.6;
+      bits.push(`${want.label}: đúng âm, thiếu dấu. Đây là ${toneName(want.tone)}.`);
+    } else if (sameSound) {
+      score += 0.45;
+      bits.push(`${want.label}: âm đúng nhưng thanh sai. Bạn để ${toneName(got.tone)}, cần ${toneName(want.tone)}.`);
+    } else {
+      bits.push(`Tiếng ${i + 1} phải là ${want.label}, bạn viết ${got.label}.`);
+    }
+  }
+  const percent = Math.round((score / length) * 100);
+  if (!bits.length) return { percent: 100, notes: ["Pinyin đúng, đủ dấu thanh."] };
+  return { percent, notes: bits };
+}
+
+function teacherSelfCheck() {
+  const errors = [];
+  const tones = (text) => parseTones(text).map((item) => item.tone).join(",");
+  if (tones("ní hǎo") !== "2,3") errors.push("nihao " + tones("ní hǎo"));
+  if (tones("māma") !== "1,0") errors.push("mama " + tones("māma"));
+  if (tones("bú shì") !== "2,4") errors.push("bushi " + tones("bú shì"));
+  if (tones("yí gè") !== "2,4") errors.push("yige " + tones("yí gè"));
+  const rising = judgeShape([-2, -1.5, -1, -0.3, 0.4, 1.1, 1.8, 2.4], 2);
+  if (!rising.match) errors.push("rising");
+  const falling = judgeShape([2.4, 1.8, 1, 0.2, -0.5, -1.3, -2, -2.5], 4);
+  if (!falling.match) errors.push("falling");
+  const flat = judgeShape([0.1, 0, 0.1, -0.1, 0, 0.1, 0, -0.1], 1);
+  if (!flat.match) errors.push("flat");
+  const write = gradeWriting("你妈", { answer: "你好", pinyin: "ní hǎo" });
+  if (write.percent !== 50) errors.push("write " + write.percent);
+  return errors;
+}
+
+const STORE_KEY = "soTrung.v1";
+const LADDER = [1, 2, 4, 7, 14];
+const REVIEW_CAP = 12;
+const WEEK_NAME = {
+  0: "Làm quen",
+  1: "Tuần 1 · Bảng miệng",
+  2: "Tuần 2 · Câu sống sót",
+  3: "Tuần 3 · Câu của riêng bạn",
+  4: "Tuần 4 · Hội thoại một phút"
+};
+
+const ui = {
+  screen: "home",
+  dayId: null,
+  monthId: null,
+  sessionKind: null,
+  steps: [],
+  step: 0,
+  queue: [],
+  cardPos: 0,
+  flipped: false,
+  speakPos: 0,
+  revealed: false,
+  secondsLeft: 0,
+  timerOn: false,
+  recording: false,
+  audioUrl: "",
+  micError: "",
+  strokeChar: "",
+  strokeMode: "anim",
+  finishedDayId: null,
+  grade: null,
+  heard: "",
+  audioBlob: null,
+  drill: null,
+  recognizer: null
+};
+
+let store = load();
+let timerHandle = null;
+let recorder = null;
+let recChunks = [];
+let recStream = null;
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function dateKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function addDays(n, from = dateKey()) {
+  const [y, m, d] = from.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + n);
+  return dateKey(dt);
+}
+
+function fresh() {
+  return {
+    mode: 30,
+    done: {},
+    cards: [],
+    checks: {},
+    months: {},
+    gate: null,
+    repair: [],
+    sunday: "",
+    tests: []
+  };
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return fresh();
+    const parsed = JSON.parse(raw);
+    return {
+      ...fresh(),
+      ...parsed,
+      done: parsed.done || {},
+      cards: parsed.cards || [],
+      checks: parsed.checks || {},
+      months: parsed.months || {},
+      repair: parsed.repair || []
+    };
+  } catch {
+    return fresh();
+  }
+}
+
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+}
+
+function dayById(id) {
+  return DAYS.find((d) => d.id === Number(id));
+}
+
+function isDone(id) {
+  return Boolean(store.done[String(id)]);
+}
+
+function doneCount() {
+  return DAYS.filter((d) => isDone(d.id)).length;
+}
+
+function nextDay() {
+  if (store.repair && store.repair.length) return dayById(store.repair[0]);
+  return DAYS.find((d) => !isDone(d.id)) || null;
+}
+
+function didNewDayToday() {
+  return Object.values(store.done).includes(dateKey());
+}
+
+function dueCards() {
+  const today = dateKey();
+  return store.cards.filter((c) => c.due <= today);
+}
+
+function sessionsThisWeek() {
+  const now = new Date();
+  const weekday = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (weekday === 0 ? 6 : weekday - 1));
+  monday.setHours(0, 0, 0, 0);
+  return Object.values(store.done).filter((iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt >= monday && dt <= now;
+  }).length;
+}
+
+function toneSvg(tone) {
+  const d = {
+    1: "M6 16 H74",
+    2: "M6 48 C28 46 48 26 74 12",
+    3: "M8 24 C24 56 50 56 72 18",
+    4: "M8 12 C28 18 46 40 72 56",
+    0: "M18 40 H58"
+  }[tone] || "";
+  const color = { 1: "#9d2c22", 2: "#2c6e49", 3: "#1e4d7b", 4: "#8a4b12", 0: "#6b645c" }[tone] || "#241c16";
+  return `<svg class="contour" viewBox="0 0 80 64" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"></path></svg>`;
+}
+
+function stepsFor(day) {
+  const mode = store.mode;
+  if (day.kind === "setup") {
+    return [
+      { key: "lesson", title: "Bốn thanh", min: 10 },
+      { key: "shadow", title: "Bắt chước", min: 12 },
+      { key: "speak", title: "Tự nói", min: 8 }
+    ];
+  }
+  if (day.kind === "review") {
+    const steps = [
+      { key: "cards", title: "Ôn thẻ", min: mode === 30 ? 10 : 12 },
+      { key: "lesson", title: "Đọc lại", min: mode === 30 ? 12 : 16 },
+      { key: "speak", title: "Nói lại", min: mode === 30 ? 8 : 14 }
+    ];
+    if (mode === 60) steps.push({ key: "write", title: "Chữ", min: 8 });
+    return steps;
+  }
+  if (day.kind === "gate") return [{ key: "gate", title: "Cửa ải", min: 25 }];
+
+  const steps = [];
+  let lessonMin = mode === 30 ? 12 : 15;
+  if (dueCards().length) steps.push({ key: "cards", title: "Ôn thẻ", min: mode === 30 ? 8 : 10 });
+  else steps.push({ key: "warmup", title: "Miệng", min: mode === 30 ? 8 : 10 });
+  steps.push(
+    { key: "lesson", title: "Bài mới", min: lessonMin },
+    { key: "shadow", title: "Nghe và nhại", min: mode === 30 ? 6 : 15 },
+    { key: "speak", title: "Nói", min: mode === 30 ? 4 : 12 }
+  );
+  if (mode === 60 && (day.chars || []).length) steps.push({ key: "write", title: "Chữ", min: 8 });
+  return steps;
+}
+
+function speakItems(day) {
+  return day && day.speak ? day.speak : [];
+}
+
+function recentCards(beforeId, n) {
+  const out = [];
+  for (let i = beforeId - 1; i >= 0 && out.length < n; i -= 1) {
+    const cards = dayById(i).cards || [];
+    for (let j = cards.length - 1; j >= 0 && out.length < n; j -= 1) out.push(cards[j]);
+  }
+  return out;
+}
+
+function activeChars() {
+  if (ui.sessionKind === "sunday") {
+    const weeks = DAYS.filter((d) => isDone(d.id)).map((d) => d.week);
+    if (!weeks.length) return [];
+    return weekChars(Math.max(...weeks)).slice(0, 8);
+  }
+  const day = dayById(ui.dayId);
+  return (day && day.chars) || [];
+}
+
+function clearAudio() {
+  if (ui.audioUrl) URL.revokeObjectURL(ui.audioUrl);
+  ui.audioUrl = "";
+  ui.audioBlob = null;
+  ui.grade = null;
+  ui.heard = "";
+  ui.micError = "";
+}
+
+function stopTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = null;
+}
+
+function paintClock() {
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const s = Math.max(0, ui.secondsLeft);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  el.textContent = `${m}:${String(r).padStart(2, "0")}`;
+  el.classList.toggle("late", s > 0 && s <= 30);
+  const note = document.getElementById("clockNote");
+  if (note) note.textContent = s <= 0 ? "Hết giờ phần này. Sang phần tiếp nếu bạn đã làm xong." : "";
+}
+
+function speakHanzi(text) {
+  if (!text || !window.speechSynthesis) return;
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) {
+    if (!ui.waitedVoices) {
+      ui.waitedVoices = true;
+      speechSynthesis.onvoiceschanged = () => {
+        speechSynthesis.onvoiceschanged = null;
+        speakHanzi(text);
+      };
+      return;
+    }
+    ui.voiceNote = "Máy chưa có giọng tiếng Trung. Thêm Chinese (Simplified) trong phần Giọng nói của Windows. Bạn vẫn nói theo hình thanh trên màn hình.";
+    render();
+    return;
+  }
+  const voice = voices.find((item) => /zh/i.test(item.lang));
+  if (!voice) {
+    ui.voiceNote = "Máy chưa có giọng tiếng Trung. Thêm Chinese (Simplified) trong phần Giọng nói của Windows. Bạn vẫn nói theo hình thanh trên màn hình.";
+    render();
+    return;
+  }
+  ui.waitedVoices = false;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "zh-CN";
+  utter.rate = 0.72;
+  utter.voice = voice;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+}
+
+function tabBtn(screen, label, current) {
+  return `<button type="button" data-action="nav" data-screen="${screen}" ${current === screen ? 'aria-current="page"' : ""}>${label}</button>`;
+}
+
+function shell(content) {
+  const current = ui.screen === "month" || ui.screen === "day" ? "path" : ui.screen === "session" || ui.screen === "done" ? "home" : ui.screen;
+  return `
+    <div class="shell">
+      <nav class="tabs">
+        <div class="sidebrand"><span class="seal">中</span><div><strong>Sổ Trung</strong><em>Từ con số 0</em></div></div>
+        ${tabBtn("home", "Hôm nay", current)}
+        ${tabBtn("practice", "Luyện", current)}
+        ${tabBtn("path", "Lộ trình", current)}
+        ${tabBtn("cards", "Thẻ", current)}
+      </nav>
+      <div class="content">
+        <div class="mobilebrand"><span class="seal">中</span> Sổ Trung</div>
+        ${content}
+      </div>
+    </div>`;
+}
+
+function renderBlock(block, day) {
+  if (block.type === "note") return `<p>${esc(block.text)}</p>`;
+  if (block.type === "rule") return `<div class="rule">${esc(block.text)}</div>`;
+  if (block.type === "tones") return renderTones(block);
+  if (block.type === "grid") return renderGrid(block);
+  if (block.type === "pairs") return renderPairs(block);
+  if (block.type === "lines") return renderLines(block);
+  if (block.type === "table") return renderTable(block);
+  if (block.type === "phrases") return `<div class="phrase-list">${renderPhrases(block.items)}</div>`;
+  if (block.type === "chars") return renderChars(block);
+  if (block.type === "check") return renderChecks(day, block);
+  return "";
+}
+
+function renderTones(block) {
+  return `
+    <h2>${esc(block.title || "Thanh")}</h2>
+    ${block.lead ? `<p>${esc(block.lead)}</p>` : ""}
+    <div class="tone-list">
+      ${block.items.map((item) => `
+        <button type="button" class="tone tone-${item.tone}" data-action="say" data-say="${esc(item.say || "")}">
+          ${toneSvg(item.tone)}
+          <span class="tone-label">${esc(item.label)}</span>
+          <span class="tone-hint">${esc(item.hint || "")}</span>
+          ${item.mark ? `<span class="tone-mark" lang="zh-CN">Máy đọc: ${esc(item.mark)}</span>` : ""}
+        </button>`).join("")}
+    </div>`;
+}
+
+function renderGrid(block) {
+  return `
+    <div class="table-wrap"><table class="tonegrid">
+      <thead><tr><th></th>${block.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+      <tbody>
+        ${block.rows.map((row) => `
+          <tr>
+            <th>${toneSvg(row.tone)}<div>Thanh ${row.tone}</div></th>
+            ${row.cells.map((cell) => `<td>${esc(cell)}</td>`).join("")}
+          </tr>`).join("")}
+      </tbody>
+    </table></div>
+    <p class="quiet">Bảng này tự đọc. Máy không đọc pinyin ra đúng thanh. Nhìn hình thanh và nói.</p>`;
+}
+
+function renderPairs(block) {
+  return `
+    ${block.lead ? `<p>${esc(block.lead)}</p>` : ""}
+    <div class="pairs">
+      ${block.items.map(([a, b]) => `<div class="pair"><span>${esc(a)}</span><span class="vs">/</span><span>${esc(b)}</span></div>`).join("")}
+    </div>`;
+}
+
+function renderLines(block) {
+  return `
+    ${block.lead ? `<p>${esc(block.lead)}</p>` : ""}
+    <ul class="lines">
+      ${block.items.map((item) => `<li><strong>${esc(item.text)}</strong>${item.hint ? `<span class="quiet">${esc(item.hint)}</span>` : ""}</li>`).join("")}
+    </ul>`;
+}
+
+function renderTable(block) {
+  return `
+    <div class="table-wrap"><table class="plain">
+      <thead><tr>${block.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+      <tbody>${block.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`;
+}
+
+function renderPhrases(items) {
+  return items.map((item) => `
+    <article class="phrase">
+      <div class="han" lang="zh-CN">${esc(item.hanzi)}</div>
+      <div class="pin">${esc(item.pinyin)}</div>
+      <div>${esc(item.vi)}</div>
+      ${item.note ? `<p class="quiet">${esc(item.note)}</p>` : ""}
+      <button type="button" class="ghost" data-action="say" data-say="${esc(item.hanzi)}">Nghe máy đọc</button>
+    </article>`).join("");
+}
+
+function renderChars(block) {
+  const chars = block.chars || [];
+  return `
+    <div class="charbox">
+      <p>${esc(block.text || "Nhận mặt chữ. Bấm một chữ để xem nét, rồi viết 3 lần vào vở.")}</p>
+      <div class="char-row">
+        ${chars.map((ch) => `<button type="button" class="charbtn" lang="zh-CN" data-action="stroke" data-char="${esc(ch)}" ${ui.strokeChar === ch ? 'aria-pressed="true"' : ""}>${esc(ch)}</button>`).join("")}
+      </div>
+      ${ui.strokeChar && chars.includes(ui.strokeChar) ? `
+        <div class="writer">
+          <div id="strokeTarget"></div>
+          <div class="row">
+            <button type="button" class="ghost" data-action="stroke-anim">Xem nét</button>
+            <button type="button" class="ghost" data-action="stroke-quiz">Viết thử</button>
+          </div>
+          <p class="quiet">Viết đúng nét trên màn hình nếu tiện. Bài chính vẫn là viết vào vở.</p>
+        </div>` : ""}
+    </div>`;
+}
+
+function renderChecks(day, block) {
+  const saved = store.checks[String(day.id)] || [];
+  return block.items.map((item, index) => `
+    <label class="check">
+      <input type="checkbox" data-action="check" data-day="${day.id}" data-index="${index}" ${saved[index] ? "checked" : ""}>
+      <span>${esc(item)}</span>
+    </label>`).join("");
+}
+
+function recControls(item) {
+  const gradable = item && (item.pinyin || item.answer);
+  return `
+    <div class="rec stack">
+      ${gradable ? `<button type="button" class="primary" data-action="grade" data-pinyin="${esc(item.pinyin || "")}" data-answer="${esc(item.answer || "")}" data-say="${esc(item.say || "")}">${ui.recording ? "Dừng và chấm" : "Đọc và chấm"}</button>` : ""}
+      <button type="button" class="ghost" data-action="rec">${ui.recording ? "Dừng ghi" : "Chỉ ghi âm"}</button>
+      ${ui.audioUrl ? `<audio controls src="${ui.audioUrl}"></audio><button type="button" class="ghost" data-action="download">Tải bản ghi</button>` : ""}
+      ${gradeBox()}
+      ${ui.micError ? `<p class="quiet">${esc(ui.micError)}</p>` : `<p class="quiet">Đọc xong bấm dừng. Máy chấm hình thanh và chỉ tiếng nào lệch.</p>`}
+    </div>`;
+}
+
+function gradeBox() {
+  const grade = ui.grade;
+  if (!grade) return "";
+  if (grade.status === "working") return `<p>Đang chấm…</p>`;
+  return `
+    <div class="grade">
+      <p class="score-big">${grade.percent}%</p>
+      ${grade.notes.map((note) => `<p>${esc(note)}</p>`).join("")}
+      ${(grade.syllables || []).filter((item) => item.user && item.user.length).map((item) => `
+        <div class="compare">
+          <div class="pin">${esc(item.label)} · ${item.percent}%</div>
+          <div class="row">${contourSvg(item.model, "#1e4d7b")}${contourSvg(item.user, "#9d2c22")}</div>
+          <p class="quiet">Xanh là mẫu. Đỏ là giọng bạn.</p>
+          <p>${esc(item.note)}</p>
+        </div>`).join("")}
+    </div>`;
+}
+
+function viewHome() {
+  const next = nextDay();
+  const due = dueCards().length;
+  const sunday = new Date().getDay() === 0;
+  const passed = Boolean(store.gate && store.gate.pass);
+  const repair = store.repair && store.repair.length;
+  let hero = "";
+
+  if (repair && next) {
+    hero = `
+      <p class="kicker">Cửa ải chưa qua</p>
+      <h1>Ôn lại ngày ${next.id}</h1>
+      <p class="lede">${esc(next.title)}. Học lại ngày 11, 14 và 25, rồi làm lại cửa ải. Tuần này chưa thêm bài mới ngoài các ngày đó.</p>
+      <button type="button" class="primary wide" data-action="start" data-day="${next.id}">Học buổi này</button>`;
+  } else if (passed && !next) {
+    hero = `
+      <p class="kicker">Tháng 1 đã qua</p>
+      <h1>Giữ nhịp, rồi mở sách</h1>
+      <p class="lede">Tháng 2 học với HSK Standard Course 1, bài 1. Sổ này giữ phần ôn thẻ và chỗ ghi cuối mỗi tháng. Cửa ải: dịch miệng ${store.gate.score}/8, chữ ${store.gate.wrote}/10.</p>
+      <button type="button" class="primary wide" data-action="start-cards">Ôn thẻ đến hạn (${due})</button>
+      <p><button type="button" class="ghost" data-action="open-month" data-month="2">Xem việc tháng 2</button></p>`;
+  } else if (next) {
+    const steps = stepsFor(next);
+    const studiedToday = didNewDayToday();
+    const held = studiedToday && next.kind !== "gate";
+    const gateToday = next.kind === "gate" && studiedToday;
+    hero = `
+      <p class="kicker">${next.kind === "gate" ? "Cửa ải" : `Ngày ${next.id}`} · ${esc(WEEK_NAME[next.week] || "")}</p>
+      <h1>${esc(next.title)}</h1>
+      <p class="lede">${esc(next.focus)}</p>
+      ${held ? `<div class="callout">Hôm nay đã xong một bài. Giáo trình không học bù hai bài. Mai học tiếp cũng được.</div>` : ""}
+      ${gateToday ? `<div class="callout">Bạn vừa học một bài hôm nay. Cửa ải nên làm vào ngày khác, khi chưa ôn ngay trước đó.</div>` : ""}
+      ${next.kind === "gate" && !gateToday ? `<div class="callout">Làm một lần, khoảng 25 phút, không ôn ngay trước đó.</div>` : ""}
+      <button type="button" class="primary wide" data-action="start" data-day="${next.id}">${held ? "Vẫn học buổi này" : gateToday ? "Vẫn làm cửa ải" : next.kind === "gate" ? "Làm cửa ải" : `Bắt đầu · ${store.mode} phút`}</button>
+      <p class="quiet">${steps.map((s) => `${esc(s.title)} ${s.min} phút`).join(" · ")}</p>`;
+  }
+
+  const sundayCard = sunday ? `
+    <section class="sheet">
+      <h2>Chủ nhật, không bài mới</h2>
+      <p>Khoảng 35 phút: nghe lại bản ghi, đọc một hội thoại, trả nợ thẻ, ghi một dòng tuần này nói được gì.</p>
+      <button type="button" class="primary" data-action="start-sunday">Buổi Chủ nhật</button>
+    </section>` : "";
+
+  const backlog = due >= 25 ? `
+    <section class="sheet callout">
+      <h2>Thẻ đang nợ ${due}</h2>
+      <p>Thẻ quá hạn quan trọng hơn bài mới. Hôm nay nên ôn thẻ trước.</p>
+      <button type="button" class="primary" data-action="start-cards">Ôn thẻ</button>
+    </section>` : "";
+
+  return `
+    <section class="sheet">${hero}</section>
+    <div class="meta"><span>Đã xong ${doneCount()}/28 ngày đầu</span><span>Tuần này ${sessionsThisWeek()} buổi</span></div>
+    <div class="bar" aria-hidden="true"><span style="width:${(doneCount() / 28) * 100}%"></span></div>
+    <div class="mode" role="group" aria-label="Độ dài buổi học">
+      <button type="button" data-action="mode" data-mode="30" aria-pressed="${store.mode === 30}">30 phút</button>
+      <button type="button" data-action="mode" data-mode="60" aria-pressed="${store.mode === 60}">60 phút</button>
+    </div>
+    <p class="quiet">${store.mode === 30
+      ? "30 phút là khung khi ít thời gian: ôn, bài, nhại, nói. Chữ viết dồn vào Chủ nhật. Cùng đích với khung 60 phút, nhưng rơi vào khoảng tháng 16–18."
+      : "60 phút là khung chuẩn của giáo trình. Bài nào có chữ mới thì cuối buổi thêm phần viết."}</p>
+    <div class="stack">${backlog}${sundayCard}</div>
+    <details>
+      <summary>Học khi máy tính tắt</summary>
+      <p>Gửi file So-Trung.html sang điện thoại bằng Zalo, Drive hoặc cáp, rồi mở bằng Chrome. Máy tính không cần bật. Tiến độ nằm trong trình duyệt đó. Trước khi đổi máy, vào Lộ trình và tải bản lưu.</p>
+    </details>`;
+}
+
+function viewSession() {
+  const step = ui.steps[ui.step];
+  const day = ui.dayId == null ? null : dayById(ui.dayId);
+  const title = day ? `Ngày ${day.id} · ${day.title}` : ui.sessionKind === "sunday" ? "Chủ nhật" : "Ôn thẻ";
+  const gate = step.key === "gate";
+  return `
+    <div class="sessionbar">
+      <p class="kicker">Phần ${ui.step + 1}/${ui.steps.length}</p>
+      <div class="clockrow">
+        <div>
+          <div id="clock">0:00</div>
+          <strong>${esc(step.title)}</strong>
+        </div>
+        ${gate ? "" : `<button type="button" class="primary" data-action="next-step">Xong phần này</button>`}
+      </div>
+      <p id="clockNote" class="quiet"></p>
+      ${ui.voiceNote ? `<p class="callout">${esc(ui.voiceNote)}</p>` : ""}
+      <p class="quiet">${esc(title)}</p>
+    </div>
+    ${renderStep(step, day)}`;
+}
+
+function renderStep(step, day) {
+  if (step.key === "lesson") {
+    return `<div class="stack">${day.blocks.map((block) => `<section class="sheet">${renderBlock(block, day)}</section>`).join("")}</div>`;
+  }
+  if (step.key === "warmup") return `<section class="sheet">${viewWarmup(day)}</section>`;
+  if (step.key === "cards") return `<section class="sheet">${viewCardsStep(false)}</section>`;
+  if (step.key === "shadow") return `<section class="sheet">${viewShadow(speakItems(day))}</section>`;
+  if (step.key === "speak") return `<section class="sheet">${viewSpeak(speakItems(day))}</section>`;
+  if (step.key === "write") return `<section class="sheet">${renderChars({ chars: activeChars(), text: "Viết 5–8 chữ, đúng nét. Khung 30 phút để phần này vào Chủ nhật." })}</section>`;
+  if (step.key === "gate") return viewGate(day);
+  if (step.key === "sunday") {
+    return `
+      <section class="sheet">
+        <ol>${SUNDAY.map((item) => `<li>${esc(item)}</li>`).join("")}</ol>
+        <p class="quiet">Ghi một dòng vào chỗ tháng đang học, trong mục Lộ trình.</p>
+      </section>`;
+  }
+  return "";
+}
+
+function viewWarmup(day) {
+  if (day.id <= 7) {
+    const tones = DAYS[0].blocks.find((block) => block.type === "tones");
+    return `<p>Đọc lại bốn thanh của ma trước bài mới.</p>${renderTones(tones)}`;
+  }
+  const cards = recentCards(day.id, 4);
+  if (!cards.length) return `<p>Đọc to một câu hôm trước, rồi sang bài mới.</p>`;
+  return `<p>Đọc to bốn cụm gần nhất.</p><div class="phrase-list">${renderPhrases(cards)}</div>`;
+}
+
+function viewCardsStep(standalone) {
+  if (!ui.queue.length) {
+    return `<p>Chưa có thẻ đến hạn.</p>${standalone ? "" : `<button type="button" class="primary" data-action="next-step">Sang phần tiếp</button>`}`;
+  }
+  if (ui.cardPos >= ui.queue.length) {
+    const left = dueCards().length;
+    return `
+      <p>Hết phần thẻ của buổi này.</p>
+      <p class="quiet">${left ? `Còn ${left} thẻ đến hạn. Bản đầy đủ nằm ở mục Thẻ.` : "Thẻ đến hạn hôm nay đã xong."}</p>
+      ${standalone ? `<button type="button" class="primary" data-action="nav" data-screen="home">Về hôm nay</button>` : `<button type="button" class="primary" data-action="next-step">Sang phần tiếp</button>`}`;
+  }
+  const card = ui.queue[ui.cardPos];
+  return `
+    <p class="kicker">Thẻ ${ui.cardPos + 1} / ${ui.queue.length}</p>
+    <button type="button" class="flash" data-action="flip">
+      <span class="han" lang="zh-CN">${esc(card.hanzi)}</span>
+      ${ui.flipped
+        ? `<span class="pin">${esc(card.pinyin)}</span><span>${esc(card.vi)}</span>${card.note ? `<span class="quiet">${esc(card.note)}</span>` : ""}`
+        : `<span class="quiet">Nhìn chữ, nhớ âm và nghĩa, rồi lật.</span>`}
+    </button>
+    ${ui.flipped ? `
+      <div class="rates">
+        <button type="button" data-action="rate" data-rate="forget">Quên</button>
+        <button type="button" data-action="rate" data-rate="blur">Mờ</button>
+        <button type="button" data-action="rate" data-rate="know">Nhớ</button>
+      </div>
+      <button type="button" class="ghost" data-action="say" data-say="${esc(card.hanzi)}">Nghe</button>` : ""}`;
+}
+
+function viewShadow(items) {
+  if (!items.length) return `<p>Đọc lại một câu trong bài, rồi sang phần nói.</p>`;
+  if (ui.speakPos >= items.length) return `<p>Đã nhại hết câu của phần này.</p>`;
+  const item = items[ui.speakPos];
+  return `
+    <p class="kicker">Câu ${ui.speakPos + 1} / ${items.length}</p>
+    <p>Nghe, rồi nói lại cùng nhịp. Giữ thanh, chưa cần nhanh.</p>
+    <div class="han" lang="zh-CN">${esc(item.answer)}</div>
+    ${item.pinyin ? `<div class="pin">${esc(item.pinyin)}</div>` : ""}
+    ${item.say ? `<button type="button" class="ghost" data-action="say" data-say="${esc(item.say)}">Nghe máy đọc</button>` : `<p class="quiet">Máy không đọc pinyin. Tự nói theo dấu thanh.</p>`}
+    ${recControls(item)}
+    <div class="row">
+      <button type="button" class="ghost" data-action="speak-next">Câu sau</button>
+    </div>`;
+}
+
+function viewSpeak(items) {
+  if (!items.length) return `<p>Nói lại một câu bạn còn vấp.</p>`;
+  if (ui.speakPos >= items.length) return `<p>Đã hết câu nói của buổi này.</p>`;
+  const item = items[ui.speakPos];
+  return `
+    <p class="kicker">Câu ${ui.speakPos + 1} / ${items.length}</p>
+    <h2 class="cue">${esc(item.cue)}</h2>
+    <p class="quiet">Nói trước. Đối chiếu sau.</p>
+    ${ui.revealed ? `
+      <div class="han" lang="zh-CN">${esc(item.answer)}</div>
+      ${item.pinyin ? `<div class="pin">${esc(item.pinyin)}</div>` : ""}
+      ${item.say ? `<button type="button" class="ghost" data-action="say" data-say="${esc(item.say)}">Nghe máy đọc</button>` : ""}
+    ` : `<button type="button" class="primary" data-action="reveal">Đối chiếu</button>`}
+    ${recControls(item)}
+    <div class="row">
+      ${ui.speakPos > 0 ? `<button type="button" class="ghost" data-action="speak-prev">Câu trước</button>` : ""}
+      <button type="button" class="ghost" data-action="speak-next">Câu sau</button>
+    </div>`;
+}
+
+function viewGate(day) {
+  const gate = day.gate;
+  return `
+    <section class="sheet">
+      <h2>A. Miệng</h2>
+      <p>Đọc to, ghi âm. Nghe lại và xem mình còn phân được 4 thanh không.</p>
+      <ul class="lines">${gate.read.map((line) => `<li><strong>${esc(line)}</strong></li>`).join("")}</ul>
+      <button type="button" class="ghost" data-action="say" data-say="${esc(gate.readSay)}">Nghe một phần máy đọc được</button>
+      ${recControls({ pinyin: gate.read.join(" "), answer: "", say: gate.readSay })}
+    </section>
+    <section class="sheet">
+      <h2>B. Nói 1 phút</h2>
+      <p>Bài ngày 25, không giấy. Qua nếu nói hết, không dừng quá 5 giây để nhớ câu.</p>
+    </section>
+    <section class="sheet">
+      <h2>C. Nghe</h2>
+      <p>Mở một câu đã nghe trong tuần, phát 2 lần, chép pinyin ra giấy, rồi đối chiếu.</p>
+    </section>
+    <section class="sheet">
+      <h2>D. Chữ</h2>
+      <p>Nhìn nghĩa, viết ra giấy. Đạt 7/10 là đủ phần chữ. Bấm hiện mặt chữ sau khi đã viết.</p>
+      <button type="button" class="ghost" data-action="gate-reveal">Hiện mặt chữ</button>
+      ${gate.chars.map(([vi, hanzi]) => `
+        <label class="check">
+          <input class="wrote" type="checkbox">
+          <span>${esc(vi)} <b class="gate-ans" lang="zh-CN" hidden>${esc(hanzi)}</b></span>
+        </label>`).join("")}
+    </section>
+    <section class="sheet">
+      <h2>E. Dịch miệng</h2>
+      <p>Nói một lần, rồi mới hiện câu. Đếm số câu đúng.</p>
+      ${gate.lines.map(([vi, hanzi, pinyin], index) => `
+        <article class="phrase">
+          <div>${index + 1}. ${esc(vi)}</div>
+          <div class="gate-ans" hidden>
+            <div class="han" lang="zh-CN">${esc(hanzi)}</div>
+            <div class="pin">${esc(pinyin)}</div>
+          </div>
+        </article>`).join("")}
+      <p><label>Câu đúng <input id="gateE" class="score" type="number" min="0" max="8" value="0"> / 8</label></p>
+    </section>
+    <section class="sheet">
+      <h2>Cách chấm</h2>
+      <label class="check"><input id="gateA" type="checkbox"><span>Nghe lại phần A vẫn phân được 4 thanh, và tách được z/zh, c/ch, s/sh, -n/-ng.</span></label>
+      <label class="check"><input id="gateB" type="checkbox"><span>Phần B nói hết, không dừng quá 5 giây.</span></label>
+      <p class="quiet">Qua cửa khi cả hai mục trên đúng và phần E đạt ít nhất 6/8. Chưa qua thì ôn ngày 11, 14 và 25, chưa sang sách HSK.</p>
+      <div class="row">
+        <button type="button" class="primary" id="gatePass" data-action="gate-pass" disabled>Qua cửa</button>
+        <button type="button" class="ghost" data-action="gate-fail">Chưa qua</button>
+      </div>
+    </section>`;
+}
+
+function viewDone() {
+  const day = dayById(ui.finishedDayId);
+  return `
+    <p class="kicker">Hết buổi</p>
+    <h1>${esc(day.title)}</h1>
+    <p>Xong ngày này khi: ${esc(day.doneWhen)}</p>
+    <button type="button" class="primary wide" data-action="complete">Tôi xong ngày này</button>
+    <p><button type="button" class="ghost" data-action="restart">Học lại buổi này</button></p>`;
+}
+
+function viewPath() {
+  const months = MONTHS.map((month) => `
+    <button type="button" class="month" data-action="open-month" data-month="${month.id}">
+      <strong>Tháng ${month.id} · ${esc(month.title)}</strong>
+      <small>${esc(month.dest)}</small>
+    </button>`).join("");
+  const days = DAYS.map((day) => `
+    <button type="button" class="daylink ${isDone(day.id) ? "done" : ""}" data-action="open-day" data-day="${day.id}">
+      <strong>Ngày ${day.id}. ${esc(day.title)}</strong>
+      <small>${esc(WEEK_NAME[day.week] || "")}${isDone(day.id) ? " · đã xong" : ""}</small>
+    </button>`).join("");
+  return `
+    <p class="kicker">12 tháng</p>
+    <h1>Lộ trình</h1>
+    <p class="lede">Một giáo trình, một nhịp. Với 30 phút mỗi ngày, đích cuối năm của giáo trình rơi vào khoảng tháng 16–18. Thứ tự vẫn giữ nguyên.</p>
+    <div class="stack">${months}</div>
+    <h2>Tháng 1, từng ngày</h2>
+    <div class="stack">${days}</div>
+    <h2>Khi bị đứt nhịp</h2>
+    <div class="table-wrap"><table class="plain">
+      <tbody>${RECOVERY.map(([gap, fix]) => `<tr><th>${esc(gap)}</th><td>${esc(fix)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <p><a href="../00-Giao-trinh.md">Đọc giáo trình đầy đủ</a> · <a href="../02-Ke-hoach-12-thang.md">Kế hoạch 12 tháng</a></p>
+    <div class="footer-actions row">
+      <button type="button" class="ghost" data-action="export">Tải bản lưu</button>
+      <button type="button" class="ghost" data-action="import">Khôi phục bản lưu</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button type="button" class="danger" data-action="reset">Xóa dữ liệu trên máy này</button>
+    </div>`;
+}
+
+function viewMonth() {
+  const month = MONTHS.find((item) => item.id === ui.monthId);
+  const note = store.months[String(month.id)] || "";
+  return `
+    <p class="kicker">Tháng ${month.id}</p>
+    <h1>${esc(month.title)}</h1>
+    <section class="sheet">
+      <h2>Đích</h2>
+      <p>${esc(month.dest)}</p>
+      <h2>Việc</h2>
+      <p>${esc(month.work)}</p>
+      <h2>Cửa ải</h2>
+      <p>${esc(month.gate)}</p>
+    </section>
+    <section class="sheet">
+      <h2>Thực tế tháng này</h2>
+      <p class="quiet">Một câu: bạn nói được việc gì mà tháng trước chưa nói được.</p>
+      <textarea id="monthNote" placeholder="Tuần này tôi nói được…">${esc(note)}</textarea>
+    </section>
+    <p><button type="button" class="ghost" data-action="nav" data-screen="path">Về lộ trình</button></p>`;
+}
+
+function viewDay() {
+  const day = dayById(ui.dayId);
+  const upcoming = nextDay();
+  const hint = upcoming && upcoming.id !== day.id ? `Bài đang tới là ngày ${upcoming.id}. Có thể học lệch ngày, giáo trình vẫn đi theo thứ tự.` : "";
+  return `
+    <p class="kicker">Ngày ${day.id} · ${esc(WEEK_NAME[day.week] || "")}</p>
+    <h1>${esc(day.title)}</h1>
+    <p class="lede">${esc(day.focus)}</p>
+    ${hint ? `<p class="quiet">${esc(hint)}</p>` : ""}
+    <p>Xong khi: ${esc(day.doneWhen)}</p>
+    <button type="button" class="primary wide" data-action="start" data-day="${day.id}">${day.kind === "gate" ? "Làm cửa ải" : "Học buổi này"}</button>
+    <div class="stack" style="margin-top:12px">
+      ${(day.blocks || []).map((block) => `<section class="sheet">${renderBlock(block, day)}</section>`).join("")}
+    </div>`;
+}
+
+function viewCardList() {
+  const due = dueCards().length;
+  const list = store.cards.map((card) => `
+    <article class="phrase">
+      <div class="han" lang="zh-CN">${esc(card.hanzi)}</div>
+      <div class="pin">${esc(card.pinyin)}</div>
+      <div>${esc(card.vi)}</div>
+      <p class="quiet">${card.due <= dateKey() ? "Đến hạn hôm nay" : `Ôn lại ${esc(card.due)}`}</p>
+    </article>`).join("");
+  return `
+    <p class="kicker">Sổ thẻ</p>
+    <h1>${due ? `${due} thẻ đến hạn` : "Chưa có thẻ đến hạn"}</h1>
+    <p class="lede">Mỗi buổi ôn tối đa ${REVIEW_CAP} thẻ. Mặt trước là chữ. Mặt sau là pinyin, nghĩa, và ghi chú thanh.</p>
+    <button type="button" class="primary wide" data-action="start-cards" ${store.cards.length ? "" : "disabled"}>Ôn thẻ</button>
+    <div class="phrase-list" style="margin-top:12px">${list || `<p class="quiet">Thẻ vào sổ sau mỗi ngày có từ mới. Ngày 0 và ngày 1 chưa có thẻ.</p>`}</div>`;
+}
+
+function practiceItems() {
+  const doneIds = new Set(DAYS.filter((day) => isDone(day.id)).map((day) => day.id));
+  const pool = [];
+  DAYS.forEach((day) => {
+    if (doneIds.size && !doneIds.has(day.id)) return;
+    (day.speak || []).forEach((item) => {
+      if (item.pinyin || hanziOnly(item.answer)) pool.push({ ...item, dayId: day.id });
+    });
+  });
+  if (pool.length >= 3) return pool;
+  const all = [];
+  DAYS.forEach((day) => {
+    (day.speak || []).forEach((item) => {
+      if (item.pinyin || hanziOnly(item.answer)) all.push({ ...item, dayId: day.id });
+    });
+  });
+  return all;
+}
+
+function pickItems(list, count, kind) {
+  const copy = list.filter((item) => (kind === "write" ? hanziOnly(item.answer) || item.pinyin : parseTones(item.pinyin || "").length));
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const swap = copy[i];
+    copy[i] = copy[j];
+    copy[j] = swap;
+  }
+  return copy.slice(0, count).map((item) => ({ ...item, kind }));
+}
+
+function startDrill(mode) {
+  const pool = practiceItems();
+  let items = [];
+  if (mode === "speak") items = pickItems(pool, 6, "speak");
+  else if (mode === "write") items = pickItems(pool, 6, "write");
+  else items = pickItems(pool, 3, "speak").concat(pickItems(pool, 3, "write"));
+  ui.drill = { mode, items, index: 0, results: [], saved: false };
+  ui.grade = null;
+  ui.screen = "practice";
+  render();
+}
+
+function viewPractice() {
+  if (!ui.drill) {
+    const last = (store.tests || [])[store.tests.length - 1];
+    return `
+      <p class="kicker">Người chấm</p>
+      <h1>Luyện và kiểm tra</h1>
+      <p class="lede">Nói thì máy chỉ thanh nào lệch. Viết thì máy chỉ chữ nào sai. Kiểm tra gồm 3 câu nói và 3 câu viết.</p>
+      <div class="stack">
+        <button type="button" class="daylink" data-action="drill" data-mode="speak"><strong>Luyện nói</strong><small>6 câu. Chấm hình thanh, chỉ chỗ sửa.</small></button>
+        <button type="button" class="daylink" data-action="drill" data-mode="write"><strong>Luyện viết</strong><small>6 câu. Gõ chữ Hán hoặc pinyin có dấu.</small></button>
+        <button type="button" class="daylink" data-action="drill" data-mode="test"><strong>Bài kiểm tra</strong><small>3 nói + 3 viết, có điểm cả bài.</small></button>
+      </div>
+      ${last ? `<p class="quiet">Bài kiểm tra gần nhất, ${esc(last.date)}: ${last.score}%.</p>` : ""}`;
+  }
+  if (ui.drill.index >= ui.drill.items.length) return viewDrillDone();
+  const item = ui.drill.items[ui.drill.index];
+  const kindLabel = item.kind === "write" ? "Viết" : "Nói";
+  return `
+    <p class="kicker">${ui.drill.mode === "test" ? "Kiểm tra" : "Luyện"} · ${kindLabel} ${ui.drill.index + 1}/${ui.drill.items.length}</p>
+    <h1>${esc(item.cue || item.vi || "Đọc câu này")}</h1>
+    ${item.kind === "write" ? `
+      <p class="quiet">Gõ chữ Hán. Chưa gõ được thì gõ pinyin có dấu thanh, ví dụ ní hǎo.</p>
+      ${ui.grade ? "" : `<input id="writeInput" class="write" lang="zh-CN" autocomplete="off" placeholder="Viết câu trả lời">`}
+      ${ui.grade ? "" : `<button type="button" class="primary" data-action="grade-write">Chấm bài viết</button>`}
+      ${gradeBox()}
+    ` : `
+      <p class="quiet">Đọc thành tiếng. Chưa nhìn đáp án cũng được.</p>
+      ${ui.revealed ? `<div class="han" lang="zh-CN">${esc(item.answer || "")}</div><div class="pin">${esc(item.pinyin || "")}</div>` : `<button type="button" class="ghost" data-action="reveal">Hiện đáp án</button>`}
+      ${recControls(item)}
+    `}
+    <div class="row">
+      <button type="button" class="ghost" data-action="drill-next">${ui.drill.index + 1 === ui.drill.items.length ? "Xem điểm" : "Câu sau"}</button>
+      <button type="button" class="ghost" data-action="drill-stop">Dừng luyện</button>
+    </div>`;
+}
+
+function viewDrillDone() {
+  const results = ui.drill.results;
+  const score = results.length ? Math.round(results.reduce((sum, item) => sum + item.percent, 0) / results.length) : 0;
+  if (ui.drill.mode === "test" && !ui.drill.saved) {
+    store.tests.push({
+      date: dateKey(),
+      score,
+      notes: results.filter((item) => item.percent < 80).map((item) => item.summary)
+    });
+    ui.drill.saved = true;
+    save();
+  }
+  return `
+    <p class="kicker">${ui.drill.mode === "test" ? "Điểm kiểm tra" : "Kết quả luyện"}</p>
+    <h1>${score}%</h1>
+    <p>${score >= 80 ? "Phần lớn đã đúng. Giữ các câu đạt, sửa câu dưới 80%." : "Còn vài chỗ lệch. Sửa đúng câu được chỉ, rồi làm lại câu đó."}</p>
+    <div class="stack">
+      ${results.map((item) => `
+        <article class="phrase">
+          <strong>${item.percent}% · ${esc(item.label)}</strong>
+          ${(item.notes || []).map((note) => `<p>${esc(note)}</p>`).join("")}
+        </article>`).join("")}
+    </div>
+    <button type="button" class="primary" data-action="drill-stop">Về phần luyện</button>`;
+}
+
+function render() {
+  const root = document.getElementById("app");
+  let body = "";
+  if (ui.screen === "home") body = viewHome();
+  else if (ui.screen === "session") body = viewSession();
+  else if (ui.screen === "done") body = viewDone();
+  else if (ui.screen === "path") body = viewPath();
+  else if (ui.screen === "month") body = viewMonth();
+  else if (ui.screen === "day") body = viewDay();
+  else if (ui.screen === "cards") body = viewCardList();
+  else if (ui.screen === "practice") body = viewPractice();
+  root.innerHTML = shell(body);
+  afterRender();
+}
+
+function afterRender() {
+  stopTimer();
+  if (ui.screen === "session" && ui.timerOn) {
+    paintClock();
+    timerHandle = setInterval(() => {
+      ui.secondsLeft -= 1;
+      if (ui.secondsLeft <= 0) {
+        ui.secondsLeft = 0;
+        ui.timerOn = false;
+        stopTimer();
+      }
+      paintClock();
+    }, 1000);
+  }
+  if (ui.strokeChar && document.getElementById("strokeTarget")) startWriter();
+}
+
+function startWriter() {
+  if (!window.HanziWriter || !ui.strokeChar) return;
+  const target = document.getElementById("strokeTarget");
+  if (!target) return;
+  target.innerHTML = "";
+  try {
+    const writer = HanziWriter.create("strokeTarget", ui.strokeChar, {
+      width: 180,
+      height: 180,
+      padding: 8,
+      showOutline: true,
+      strokeAnimationSpeed: 0.8,
+      delayBetweenStrokes: 160,
+      strokeColor: "#9d2c22",
+      radicalColor: "#1e4d7b",
+      outlineColor: "#e4d5c4",
+      drawingColor: "#9d2c22",
+      charDataLoader(char, onComplete) {
+        fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(char)}.json`)
+          .then((res) => {
+            if (!res.ok) throw new Error("missing");
+            return res.json();
+          })
+          .then(onComplete)
+          .catch(() => {
+            target.insertAdjacentHTML("afterend", `<p class="quiet">Chưa tải được nét của chữ này. Xem trong Pleco.</p>`);
+          });
+      }
+    });
+    if (ui.strokeMode === "quiz") writer.quiz();
+    else writer.animateCharacter();
+  } catch {
+    target.insertAdjacentHTML("afterend", `<p class="quiet">Chưa xem được nét viết. Hãy mở Pleco.</p>`);
+  }
+}
+
+function beginSession(kind, dayId) {
+  stopRecording(true);
+  clearAudio();
+  ui.sessionKind = kind;
+  ui.dayId = dayId;
+  ui.cardPos = 0;
+  ui.flipped = false;
+  ui.speakPos = 0;
+  ui.revealed = false;
+  ui.strokeChar = "";
+  ui.micError = "";
+  if (kind === "day") ui.steps = stepsFor(dayById(dayId));
+  else if (kind === "sunday") {
+    ui.steps = [
+      { key: "cards", title: "Ôn thẻ", min: 10 },
+      { key: "sunday", title: "Việc Chủ nhật", min: 15 },
+      { key: "write", title: "Chữ", min: 10 }
+    ];
+  } else {
+    ui.steps = [{ key: "cards", title: "Ôn thẻ", min: store.mode === 30 ? 8 : 10 }];
+  }
+  ui.queue = dueCards().slice(0, REVIEW_CAP);
+  ui.step = 0;
+  ui.secondsLeft = ui.steps[0].min * 60;
+  ui.timerOn = true;
+  ui.screen = "session";
+  render();
+}
+
+function goNextStep() {
+  stopRecording(true);
+  ui.strokeChar = "";
+  ui.speakPos = 0;
+  ui.revealed = false;
+  clearAudio();
+  ui.step += 1;
+  if (ui.step >= ui.steps.length) {
+    finishSession();
+    return;
+  }
+  ui.cardPos = 0;
+  ui.flipped = false;
+  ui.secondsLeft = ui.steps[ui.step].min * 60;
+  ui.timerOn = true;
+  render();
+}
+
+function finishSession() {
+  ui.timerOn = false;
+  stopTimer();
+  if (ui.sessionKind === "day" && dayById(ui.dayId).kind !== "gate") {
+    ui.finishedDayId = ui.dayId;
+    ui.screen = "done";
+  } else {
+    if (ui.sessionKind === "sunday") {
+      store.sunday = dateKey();
+      save();
+    }
+    ui.screen = "home";
+  }
+  render();
+}
+
+function addCards(day) {
+  const today = dateKey();
+  (day.cards || []).forEach((card) => {
+    if (store.cards.some((item) => item.id === card.id)) return;
+    store.cards.push({
+      id: card.id,
+      hanzi: card.hanzi,
+      pinyin: card.pinyin,
+      vi: card.vi,
+      note: card.note || "",
+      due: addDays(1, today),
+      step: 0,
+      interval: 1
+    });
+  });
+}
+
+function completeDay(id) {
+  const day = dayById(id);
+  store.done[String(id)] = dateKey();
+  store.repair = (store.repair || []).filter((item) => item !== id);
+  addCards(day);
+  save();
+  ui.screen = "home";
+  render();
+}
+
+function rate(kind) {
+  const card = ui.queue[ui.cardPos];
+  const stored = store.cards.find((item) => item.id === card.id);
+  if (!stored) return;
+  if (kind === "forget") {
+    stored.step = 0;
+    stored.interval = 1;
+    stored.due = addDays(1);
+    ui.queue.splice(Math.min(ui.queue.length, ui.cardPos + 4), 0, card);
+  } else if (kind === "blur") {
+    stored.interval = 1;
+    stored.due = addDays(1);
+  } else {
+    stored.step = Math.min((stored.step || 0) + 1, LADDER.length - 1);
+    stored.interval = LADDER[stored.step];
+    stored.due = addDays(stored.interval);
+  }
+  ui.cardPos += 1;
+  ui.flipped = false;
+  save();
+  render();
+}
+
+function updateGateButton() {
+  const a = document.getElementById("gateA");
+  const b = document.getElementById("gateB");
+  const score = Number(document.getElementById("gateE")?.value || 0);
+  const button = document.getElementById("gatePass");
+  if (button) button.disabled = !(a && a.checked && b && b.checked && score >= 6);
+}
+
+function gradeGate(pass) {
+  const score = Number(document.getElementById("gateE")?.value || 0);
+  const wrote = document.querySelectorAll(".wrote:checked").length;
+  store.gate = { pass, score, wrote, date: dateKey() };
+  if (pass) {
+    store.done["27"] = dateKey();
+    store.repair = [];
+  } else {
+    delete store.done["27"];
+    store.repair = [11, 14, 25];
+  }
+  save();
+  ui.timerOn = false;
+  ui.screen = "home";
+  render();
+}
+
+function stopRecognizer() {
+  if (!ui.recognizer) return;
+  try {
+    ui.recognizer.onresult = null;
+    ui.recognizer.stop();
+  } catch { /* trình duyệt không có phần nghe chữ */ }
+  ui.recognizer = null;
+}
+
+function startRecognizer() {
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  ui.heard = "";
+  if (!Speech) return;
+  const ear = new Speech();
+  ear.lang = "zh-CN";
+  ear.continuous = true;
+  ear.interimResults = false;
+  ear.onresult = (event) => {
+    ui.heard = Array.from(event.results).map((result) => result[0].transcript).join("");
+  };
+  try { ear.start(); } catch { /* máy không nghe chữ được, vẫn chấm thanh */ }
+  ui.recognizer = ear;
+}
+
+function stopRecording(discard) {
+  stopRecognizer();
+  if (ui.gradeTimer) clearTimeout(ui.gradeTimer);
+  if (!(recorder && ui.recording)) {
+    ui.recording = false;
+    return;
+  }
+  ui.recording = false;
+  if (discard) {
+    recorder.ondataavailable = null;
+    recorder.onstop = () => {
+      if (recStream) recStream.getTracks().forEach((track) => track.stop());
+    };
+  }
+  try { recorder.stop(); } catch { /* đã dừng */ }
+}
+
+function practiceTarget() {
+  if (ui.drill && ui.drill.items[ui.drill.index]) return ui.drill.items[ui.drill.index];
+  const day = dayById(ui.dayId);
+  return speakItems(day)[ui.speakPos] || null;
+}
+
+async function scoreBlob(blob, item) {
+  ui.grade = { status: "working", percent: 0, notes: [], syllables: [] };
+  render();
+  try {
+    const context = new AudioContext();
+    const audio = await context.decodeAudioData(await blob.arrayBuffer());
+    const samples = audio.getChannelData(0);
+    ui.grade = analyzeChannel(samples, audio.sampleRate, item, ui.heard);
+    context.close();
+  } catch {
+    ui.grade = { percent: 0, notes: ["Không đọc được bản ghi để chấm. Hãy đọc lại gần mic hơn."], syllables: [] };
+  }
+  render();
+}
+
+async function toggleRec(gradeAfter) {
+  if (ui.recording && recorder) {
+    recorder.stop();
+    return;
+  }
+  const targetItem = ui.markItem || practiceTarget();
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    ui.micError = "Trình duyệt này không ghi âm tại trang. Hãy dùng máy ghi âm của điện thoại.";
+    render();
+    return;
+  }
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    const mime = window.MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+    recorder = mime ? new MediaRecorder(recStream, { mimeType: mime }) : new MediaRecorder(recStream);
+    recorder.ondataavailable = (event) => {
+      if (event.data.size) recChunks.push(event.data);
+    };
+    recorder.onstop = () => {
+      const blob = new Blob(recChunks, { type: recorder.mimeType || "audio/webm" });
+      const heard = ui.heard;
+      stopRecognizer();
+      if (ui.gradeTimer) clearTimeout(ui.gradeTimer);
+      clearAudio();
+      ui.heard = heard;
+      ui.audioBlob = blob;
+      ui.audioUrl = URL.createObjectURL(blob);
+      ui.recording = false;
+      recStream.getTracks().forEach((track) => track.stop());
+      if (gradeAfter && targetItem) scoreBlob(blob, targetItem);
+      else render();
+    };
+    recorder.start();
+    ui.recording = true;
+    ui.micError = "";
+    ui.grade = null;
+    if (gradeAfter) {
+      startRecognizer();
+      ui.gradeTimer = setTimeout(() => {
+        if (ui.recording && recorder) recorder.stop();
+      }, 6000);
+    }
+    render();
+  } catch {
+    ui.recording = false;
+    ui.micError = "Máy không nhận mic. Bạn vẫn nói và nghe lại bằng máy ghi âm của điện thoại.";
+    render();
+  }
+}
+
+function bind() {
+  document.body.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action]");
+    if (!target) return;
+    const action = target.dataset.action;
+    if (action === "check") return;
+    if (action === "nav") {
+      stopRecording(true);
+      ui.timerOn = false;
+      ui.strokeChar = "";
+      ui.screen = target.dataset.screen;
+      render();
+      return;
+    }
+    if (action === "mode") {
+      store.mode = Number(target.dataset.mode);
+      save();
+      render();
+      return;
+    }
+    if (action === "start") {
+      beginSession("day", Number(target.dataset.day));
+      return;
+    }
+    if (action === "start-cards") {
+      beginSession("cards", null);
+      return;
+    }
+    if (action === "start-sunday") {
+      beginSession("sunday", null);
+      return;
+    }
+    if (action === "next-step") {
+      goNextStep();
+      return;
+    }
+    if (action === "complete") {
+      completeDay(ui.finishedDayId);
+      return;
+    }
+    if (action === "restart") {
+      beginSession("day", ui.finishedDayId);
+      return;
+    }
+    if (action === "flip") {
+      ui.flipped = !ui.flipped;
+      render();
+      return;
+    }
+    if (action === "rate") {
+      if (!ui.flipped) {
+        ui.flipped = true;
+        render();
+        return;
+      }
+      rate(target.dataset.rate);
+      return;
+    }
+    if (action === "say") {
+      speakHanzi(target.dataset.say);
+      return;
+    }
+    if (action === "reveal") {
+      ui.revealed = true;
+      render();
+      return;
+    }
+    if (action === "speak-next") {
+      ui.speakPos += 1;
+      ui.revealed = false;
+      clearAudio();
+      render();
+      return;
+    }
+    if (action === "speak-prev") {
+      ui.speakPos = Math.max(0, ui.speakPos - 1);
+      ui.revealed = false;
+      clearAudio();
+      render();
+      return;
+    }
+    if (action === "rec") {
+      toggleRec(false);
+      return;
+    }
+    if (action === "grade") {
+      ui.markItem = {
+        pinyin: target.dataset.pinyin || "",
+        answer: target.dataset.answer || "",
+        say: target.dataset.say || "",
+        cue: (practiceTarget() || {}).cue || ""
+      };
+      toggleRec(true);
+      return;
+    }
+    if (action === "drill") {
+      startDrill(target.dataset.mode);
+      return;
+    }
+    if (action === "drill-stop") {
+      stopRecording(true);
+      ui.drill = null;
+      ui.screen = "practice";
+      render();
+      return;
+    }
+    if (action === "drill-next") {
+      const item = ui.drill.items[ui.drill.index];
+      const graded = ui.grade && ui.grade.status !== "working";
+      ui.drill.results.push({
+        percent: graded ? ui.grade.percent : 0,
+        notes: graded ? ui.grade.notes : ["Chưa chấm câu này."],
+        label: item.cue || item.answer || item.pinyin || "Câu",
+        summary: graded ? `${item.cue || item.answer}: ${ui.grade.notes[0] || ""}` : "Chưa chấm"
+      });
+      ui.drill.index += 1;
+      clearAudio();
+      ui.revealed = false;
+      render();
+      return;
+    }
+    if (action === "grade-write") {
+      const input = document.getElementById("writeInput");
+      const item = ui.drill.items[ui.drill.index];
+      ui.grade = gradeWriting(input ? input.value : "", item);
+      render();
+      return;
+    }
+    if (action === "download" && ui.audioUrl) {
+      const link = document.createElement("a");
+      link.href = ui.audioUrl;
+      link.download = `so-trung-${dateKey()}.webm`;
+      link.click();
+      return;
+    }
+    if (action === "stroke") {
+      ui.strokeChar = target.dataset.char;
+      ui.strokeMode = "anim";
+      render();
+      return;
+    }
+    if (action === "stroke-anim") {
+      ui.strokeMode = "anim";
+      startWriter();
+      return;
+    }
+    if (action === "stroke-quiz") {
+      ui.strokeMode = "quiz";
+      startWriter();
+      return;
+    }
+    if (action === "open-month") {
+      ui.monthId = Number(target.dataset.month);
+      ui.screen = "month";
+      render();
+      return;
+    }
+    if (action === "open-day") {
+      ui.dayId = Number(target.dataset.day);
+      ui.screen = "day";
+      render();
+      return;
+    }
+    if (action === "gate-reveal") {
+      document.querySelectorAll(".gate-ans").forEach((node) => {
+        node.hidden = false;
+      });
+      target.hidden = true;
+      return;
+    }
+    if (action === "gate-pass") {
+      gradeGate(true);
+      return;
+    }
+    if (action === "gate-fail") {
+      gradeGate(false);
+      return;
+    }
+    if (action === "export") {
+      const blob = new Blob([JSON.stringify(store)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "so-trung-luu.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+      return;
+    }
+    if (action === "import") {
+      document.getElementById("importFile").click();
+      return;
+    }
+    if (action === "reset") {
+      if (window.confirm("Xóa hết tiến độ đang lưu trên trình duyệt này?")) {
+        store = fresh();
+        save();
+        ui.screen = "home";
+        render();
+      }
+    }
+  });
+
+  document.body.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target.matches("[data-action=check]")) {
+      const key = String(target.dataset.day);
+      store.checks[key] = store.checks[key] || [];
+      store.checks[key][Number(target.dataset.index)] = target.checked;
+      save();
+    }
+    if (target.id === "importFile" && target.files && target.files[0]) {
+      const file = target.files[0];
+      file.text().then((text) => {
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || !parsed.done) {
+          window.alert("File này không phải bản lưu của Sổ Trung.");
+          return;
+        }
+        store = {
+          ...fresh(),
+          ...parsed,
+          done: parsed.done || {},
+          cards: parsed.cards || [],
+          checks: parsed.checks || {},
+          months: parsed.months || {},
+          repair: parsed.repair || []
+        };
+        save();
+        ui.screen = "home";
+        render();
+      }).catch(() => {
+        window.alert("Không đọc được bản lưu.");
+      });
+    }
+    if (target.id === "gateA" || target.id === "gateB" || target.id === "gateE") updateGateButton();
+  });
+
+  document.body.addEventListener("input", (event) => {
+    if (event.target.id === "monthNote") {
+      store.months[String(ui.monthId)] = event.target.value;
+      save();
+    }
+    if (event.target.id === "gateE") updateGateButton();
+  });
+}
+
+function selfCheck() {
+  const errors = [];
+  const cardIds = new Set();
+  const dayIds = new Set();
+  if (DAYS.length !== 28) errors.push(`days ${DAYS.length}`);
+  DAYS.forEach((day) => {
+    if (dayIds.has(day.id)) errors.push(`dup day ${day.id}`);
+    dayIds.add(day.id);
+    if (!day.title || !day.kind || !day.focus || !day.doneWhen) errors.push(`meta ${day.id}`);
+    (day.cards || []).forEach((card) => {
+      if (cardIds.has(card.id)) errors.push(`dup card ${card.id}`);
+      cardIds.add(card.id);
+      if (!card.hanzi || !card.pinyin || !card.vi) errors.push(`bad card ${card.id}`);
+    });
+    if (day.kind === "gate" && !day.gate) errors.push("missing gate");
+  });
+  for (let i = 0; i <= 27; i += 1) if (!dayIds.has(i)) errors.push(`missing ${i}`);
+  return errors;
+}
+
+window.__soTrungCheck = selfCheck;
+
+document.addEventListener("DOMContentLoaded", () => {
+  const problems = selfCheck();
+  if (problems.length) console.warn(problems.join("\n"));
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  bind();
+  render();
+});
+
+  </script>
+</body>
+</html>
